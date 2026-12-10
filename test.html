@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тест: уровень тревожного напряжения — Дарья Адаменко</title>
+<style>
+  :root{
+    --ink:#1f2326;
+    --muted:#5c6669;
+    --accent:#17504c;
+    --accent-2:#2b6f68;
+    --warm:#faf5ec;
+    --soft:#dfeae6;
+    --line:#e3ddd2;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;background:var(--warm);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+    font-size:16px;line-height:1.6;
+  }
+  .wrap{max-width:720px;margin:0 auto;padding:28px 20px 64px}
+  .kicker{text-transform:uppercase;letter-spacing:.16em;font-size:11px;color:var(--muted)}
+  h1{
+    font-family:Georgia,"Times New Roman",serif;font-weight:400;
+    font-size:clamp(27px,6vw,38px);line-height:1.15;margin:10px 0 12px;color:var(--accent);
+  }
+  .lead{color:var(--muted);margin:0 0 22px;max-width:58ch}
+  .note{
+    background:#fff;border-left:4px solid var(--accent);
+    padding:14px 16px;border-radius:0 10px 10px 0;font-size:14.5px;margin:0 0 24px;
+  }
+  .progress{
+    position:sticky;top:0;z-index:5;background:var(--warm);
+    padding:10px 0 12px;font-size:13px;color:var(--muted);
+  }
+  .bar{height:6px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:6px}
+  .bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
+  .q{padding:18px 0 14px;border-bottom:1px solid var(--line)}
+  .q:last-of-type{border-bottom:0}
+  .q .num{font-family:Georgia,serif;color:var(--accent);margin-right:6px}
+  .q p{margin:0 0 12px;font-size:15.5px}
+  .opts{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+  @media(min-width:560px){.opts{grid-template-columns:repeat(4,1fr)}}
+  .opt{position:relative}
+  .opt input{position:absolute;opacity:0;width:1px;height:1px}
+  .opt span{
+    display:block;padding:10px 8px;text-align:center;
+    border:1px solid var(--line);border-radius:10px;background:#fff;
+    font-size:13.5px;cursor:pointer;transition:.15s;
+  }
+  .opt span:hover{border-color:var(--accent-2)}
+  .opt input:checked + span{background:var(--accent);border-color:var(--accent);color:#fff}
+  .opt input:focus-visible + span{outline:2px solid var(--accent-2);outline-offset:2px}
+  .q.miss p{color:#9a3b2e}
+  .btn{
+    display:block;width:100%;margin-top:26px;padding:17px 20px;
+    border:0;border-radius:12px;background:var(--accent);color:#fff;
+    font-size:17px;font-weight:600;cursor:pointer;
+    box-shadow:0 6px 18px rgba(23,80,76,.25);
+  }
+  .btn:hover{background:var(--accent-2)}
+  .btn.ghost{background:transparent;color:var(--accent);border:1.5px solid var(--accent);box-shadow:none}
+  .result{display:none;margin-top:32px}
+  .result.on{display:block}
+  .score{display:flex;align-items:baseline;gap:10px;margin:0 0 4px}
+  .score b{font-family:Georgia,serif;font-weight:400;font-size:50px;color:var(--accent);line-height:1}
+  .score span{color:var(--muted);font-size:14px}
+  h2{
+    font-family:Georgia,serif;font-weight:400;font-size:clamp(21px,4.4vw,26px);
+    color:var(--accent);margin:32px 0 14px;
+  }
+  .scale{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:0 0 12px}
+  .scale .top{display:flex;justify-content:space-between;gap:10px;font-size:14.5px;margin-bottom:8px}
+  .scale .top b{color:var(--accent);font-family:Georgia,serif;font-weight:400;font-size:18px}
+  .track{height:7px;background:var(--soft);border-radius:5px;overflow:hidden}
+  .track i{display:block;height:100%;background:var(--accent)}
+  .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin:0 0 14px}
+  .card .tag{
+    display:inline-block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+    color:#fff;background:var(--accent);border-radius:999px;padding:4px 10px;margin-bottom:10px;
+  }
+  .card h3{margin:0 0 8px;font-size:18px}
+  .card p{margin:0 0 12px;color:#3c4648;font-size:15px}
+  .card ul{margin:0 0 14px;padding-left:20px;color:#3c4648;font-size:15px}
+  .card li{margin-bottom:6px}
+  .go{
+    display:inline-block;text-decoration:none;background:var(--warm);color:var(--accent);
+    border:1px solid var(--accent);padding:10px 16px;border-radius:10px;font-weight:600;font-size:14.5px;
+  }
+  .actions{display:grid;gap:12px;margin-top:18px}
+  .fine{color:var(--muted);font-size:13px;margin-top:24px}
+  @media print{
+    body{background:#fff}
+    .progress,.opts,.btn,.q{display:none!important}
+    .result{display:block!important}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">Психолог Дарья Адаменко</div>
+    <h1>Уровень тревожного напряжения</h1>
+    <p class="lead">12 вопросов о том, как тревога проявляется у вас сейчас — в теле, в мыслях и в том, как вы обходите то, что тревожит. Это не диагноз, а ориентир: где именно держится напряжение.</p>
+    <div class="note">
+      Отвечайте про последние две-три недели. Здесь нет «правильных» ответов — чем честнее, тем полезнее результат.
+    </div>
+  </header>
+
+  <div class="progress">
+    <span id="pcount">Отвечено 0 из 12</span>
+    <div class="bar"><i id="pfill"></i></div>
+  </div>
+
+  <form id="quiz"></form>
+  <button class="btn" id="show" type="button">Показать результат</button>
+
+  <section class="result" id="result">
+    <div class="score"><b id="total">0</b><span>из 36 — общий уровень напряжения</span></div>
+    <p class="lead" id="verdict"></p>
+
+    <h2>По шкалам</h2>
+    <div id="scales"></div>
+
+    <h2>Что это значит</h2>
+    <div id="meaning"></div>
+
+    <h2>С чего начать</h2>
+    <div class="actions">
+      <a class="btn" href="#" id="ctaGuide">Забрать бесплатный гайд «Тревога из прошлого»</a>
+      <a class="btn ghost" href="#" id="ctaMeet">Разобрать на встрече 15–20 минут</a>
+      <button class="btn ghost" type="button" onclick="window.print()">Сохранить результат в PDF</button>
+    </div>
+
+    <p class="fine">Тест измеряет самоощущение, а не ставит диагноз. Если тревога держится неделями, мешает спать и работать, а паника повторяется — стоит обратиться к специалисту. Это не слабость, а сигнал, что нужна поддержка.</p>
+  </section>
+</div>
+
+<script>
+const LINKS = {
+  guide: "https://vk.ru/psiholog_adamenko",
+  meet: "https://max.ru/u/f9LHodD0cOI6M5kbyJzyh4QUk235ixYAvIkAeIXKU3JDbbXWNE-q75FLOVI"
+};
+
+const ANSWERS = [
+  { v: 0, label: "Почти никогда" },
+  { v: 1, label: "Иногда" },
+  { v: 2, label: "Часто" },
+  { v: 3, label: "Почти всегда" }
+];
+
+const SCALES = {
+  body: {
+    name: "Тело",
+    title: "Напряжение в теле",
+    low: "Тело в целом расслабляется, сон и дыхание не вызывают вопросов.",
+    mid: "Тело держит напряжение: замечаете зажимы, сон стал хуже, усталость копится.",
+    high: "Тело живёт в режиме готовности: зажимы, сбитое дыхание, сон не восстанавливает. Это не «характер», а работа нервной системы в перегрузке.",
+    steps: [
+      "дыхание 4–6: вдох на 4 счёта, выдох на 6, две минуты;",
+      "сканирование тела: где именно держится напряжение;",
+      "сон как приоритет: одно и то же время подъёма."
+    ]
+  },
+  mind: {
+    name: "Мысли",
+    title: "Тревожные мысли",
+    low: "Мысли в основном под контролем, прокручивание случается, но не затягивает.",
+    mid: "Голова часто возвращается к одному и тому же: разговоры, «а вдруг», проверки.",
+    high: "Мысль крутится по кругу: вы прокручиваете прошлое, дорисовываете худшее и проверяете себя снова и снова. Это истощает сильнее, чем сами события.",
+    steps: [
+      "письмо тревоге: «от чего ты меня защищаешь?»;",
+      "три вопроса: что по факту, что я додумываю, на что это похоже;",
+      "правило «одна проверка» вместо десяти."
+    ]
+  },
+  avoid: {
+    name: "Избегание",
+    title: "Избегание",
+    low: "Вы не обходите важные разговоры и ситуации — у тревоги мало власти над выбором.",
+    mid: "Иногда откладываете и обходите стороной то, что тревожит.",
+    high: "Многое откладывается или обходится стороной: чем больше избегаете, тем сильнее тревога в следующий раз. Круг замыкается.",
+    steps: [
+      "один маленький шаг в день вместо большого решения;",
+      "правило пяти минут: начать и разрешить себе остановиться;",
+      "один контакт с человеком, которого избегали."
+    ]
+  }
+};
+
+const QUESTIONS = [
+  { s: "body", t: "Я замечаю напряжение в плечах, шее или челюсти, даже когда отдыхаю." },
+  { s: "body", t: "Мне трудно заснуть или я просыпаюсь ночью из-за мыслей." },
+  { s: "body", t: "Бывает, что сердце колотится или дыхание сбивается без явной причины." },
+  { s: "body", t: "Я чувствую усталость, которая не проходит после отдыха." },
+  { s: "mind", t: "Я прокручиваю в голове разговоры и события, которые уже прошли." },
+  { s: "mind", t: "Я представляю худший вариант развития событий." },
+  { s: "mind", t: "Мне нужно всё контролировать, иначе я не успокоюсь." },
+  { s: "mind", t: "Я проверяю, всё ли сделала правильно, даже когда уже поздно." },
+  { s: "avoid", t: "Я откладываю дела или разговоры, которые вызывают тревогу." },
+  { s: "avoid", t: "Я избегаю мест или людей, где чувствую себя неуверенно." },
+  { s: "avoid", t: "Мне нужны гарантии и подтверждения, чтобы принять решение." },
+  { s: "avoid", t: "Я отказываюсь от нового, чтобы не рисковать спокойствием." }
+];
+
+const quiz = document.getElementById("quiz");
+QUESTIONS.forEach(function(q, i){
+  const block = document.createElement("div");
+  block.className = "q";
+  block.id = "q" + i;
+  let html = '<p><span class="num">' + (i + 1) + '.</span>' + q.t + '</p><div class="opts">';
+  ANSWERS.forEach(function(a){
+    html += '<label class="opt"><input type="radio" name="q' + i + '" value="' + a.v + '"><span>' + a.label + '</span></label>';
+  });
+  html += '</div>';
+  block.innerHTML = html;
+  quiz.appendChild(block);
+});
+
+function answeredCount() {
+  let n = 0;
+  QUESTIONS.forEach(function(q, i){
+    if (document.querySelector('input[name="q' + i + '"]:checked')) n++;
+  });
+  return n;
+}
+
+function updateProgress() {
+  const n = answeredCount();
+  document.getElementById("pcount").textContent = "Отвечено " + n + " из " + QUESTIONS.length;
+  document.getElementById("pfill").style.width = (n / QUESTIONS.length * 100) + "%";
+}
+
+quiz.addEventListener("change", updateProgress);
+
+function level(v, max) {
+  if (v <= max * 0.33) return "low";
+  if (v <= max * 0.66) return "mid";
+  return "high";
+}
+
+document.getElementById("show").addEventListener("click", function(){
+  const missing = [];
+  QUESTIONS.forEach(function(q, i){
+    const block = document.getElementById("q" + i);
+    const checked = document.querySelector('input[name="q' + i + '"]:checked');
+    block.classList.toggle("miss", !checked);
+    if (!checked) missing.push(i);
+  });
+  if (missing.length) {
+    document.getElementById("q" + missing[0]).scrollIntoView({ behavior: "smooth", block: "center" });
+    return;
+  }
+
+  const sums = { body: 0, mind: 0, avoid: 0 };
+  QUESTIONS.forEach(function(q, i){
+    sums[q.s] += Number(document.querySelector('input[name="q' + i + '"]:checked').value);
+  });
+  const total = sums.body + sums.mind + sums.avoid;
+
+  document.getElementById("total").textContent = total;
+
+  let verdict;
+  if (total <= 8) verdict = "Напряжение низкое: вы в целом справляетесь, и тревога пока не управляет вашими днями.";
+  else if (total <= 17) verdict = "Напряжение умеренное: есть зоны, где тревога забирает силы, но опора у вас есть. Работать стоит точечно.";
+  else if (total <= 26) verdict = "Напряжение заметное: тревога уже влияет на сон, решения и отношения. Это не «просто нервы» — это сигнал, что ресурса уходит больше, чем приходит.";
+  else verdict = "Напряжение высокое: тело, мысли и избегание работают вместе, и в одиночку это выматывает. Здесь особенно важно не тянуть и получить поддержку.";
+  document.getElementById("verdict").textContent = verdict;
+
+  const box = document.getElementById("scales");
+  box.innerHTML = "";
+  let maxScale = { key: null, value: -1 };
+  Object.keys(SCALES).forEach(function(k){
+    const v = sums[k];
+    if (v > maxScale.value) maxScale = { key: k, value: v };
+    const pct = Math.round(v / 12 * 100);
+    const div = document.createElement("div");
+    div.className = "scale";
+    div.innerHTML =
+      '<div class="top"><span>' + SCALES[k].name + '</span><b>' + v + ' / 12</b></div>' +
+      '<div class="track"><i style="width:' + pct + '%"></i></div>';
+    box.appendChild(div);
+  });
+
+  const s = SCALES[maxScale.key];
+  const lvl = level(sums[maxScale.key], 12);
+  const meaning = document.getElementById("meaning");
+  meaning.innerHTML =
+    '<div class="card">' +
+      '<span class="tag">Ведущая шкала</span>' +
+      '<h3>' + s.title + ' — ' + sums[maxScale.key] + ' из 12</h3>' +
+      '<p>' + s[lvl] + '</p>' +
+      '<p><strong>С чего начать:</strong></p>' +
+      '<ul><li>' + s.steps.join('</li><li>') + '</li></ul>' +
+      '<a class="go" href="' + LINKS.meet + '" target="_blank" rel="noopener">Разобрать на встрече</a>' +
+    '</div>';
+
+  document.getElementById("result").classList.add("on");
+  document.getElementById("result").scrollIntoView({ behavior: "smooth", block: "start" });
+});
+
+document.getElementById("ctaGuide").href = LINKS.guide;
+document.getElementById("ctaMeet").href = LINKS.meet;
+updateProgress();
+</script>
+</body>
+</html>

@@ -1,0 +1,411 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Колесо опоры — психолог Дарья Адаменко</title>
+<style>
+  :root{
+    --ink:#1f2326;
+    --muted:#5c6669;
+    --accent:#17504c;
+    --accent-2:#2b6f68;
+    --warm:#faf5ec;
+    --soft:#dfeae6;
+    --gold:#c69a4b;
+    --line:#e3ddd2;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    background:var(--warm);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+    font-size:16px;
+    line-height:1.6;
+  }
+  .wrap{max-width:720px;margin:0 auto;padding:28px 20px 64px}
+  header{padding-top:8px}
+  .kicker{
+    text-transform:uppercase;
+    letter-spacing:.16em;
+    font-size:11px;
+    color:var(--muted);
+  }
+  h1{
+    font-family:Georgia,"Times New Roman",serif;
+    font-weight:400;
+    font-size:clamp(28px,6vw,40px);
+    line-height:1.15;
+    margin:10px 0 12px;
+    color:var(--accent);
+  }
+  .lead{color:var(--muted);margin:0 0 26px;max-width:56ch}
+  .note{
+    background:#fff;
+    border-left:4px solid var(--accent);
+    padding:14px 16px;
+    border-radius:0 10px 10px 0;
+    color:var(--ink);
+    font-size:14.5px;
+    margin:0 0 30px;
+  }
+  .rows{display:grid;gap:22px;margin:0 0 26px}
+  .row{
+    display:grid;
+    grid-template-columns:1fr auto;
+    gap:4px 14px;
+    align-items:start;
+    padding-bottom:18px;
+    border-bottom:1px solid var(--line);
+  }
+  .row:last-child{border-bottom:0;padding-bottom:0}
+  .row .labelwrap{display:flex;flex-direction:column;gap:3px}
+  .row .name{font-weight:600;font-size:16px}
+  .row .hint{font-size:13px;color:var(--muted);line-height:1.45}
+  .row .val{
+    font-family:Georgia,serif;
+    font-size:22px;
+    color:var(--accent);
+    min-width:28px;
+    text-align:right;
+    line-height:1.2;
+  }
+  .row input[type=range]{grid-column:1 / -1;width:100%;margin-top:6px}
+  .row .ends{
+    grid-column:1 / -1;
+    display:flex;justify-content:space-between;
+    margin-top:-6px;font-size:12px;color:var(--muted);
+  }
+  input[type=range]{
+    -webkit-appearance:none;
+    appearance:none;
+    height:28px;
+    background:transparent;
+  }
+  input[type=range]::-webkit-slider-runnable-track{
+    height:4px;
+    background:var(--line);
+    border-radius:4px;
+  }
+  input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none;
+    width:22px;height:22px;border-radius:50%;
+    background:var(--accent);
+    border:3px solid #fff;
+    box-shadow:0 1px 4px rgba(0,0,0,.25);
+    margin-top:-9px;
+    cursor:pointer;
+  }
+  input[type=range]::-moz-range-track{height:4px;background:var(--line);border-radius:4px}
+  input[type=range]::-moz-range-thumb{
+    width:18px;height:18px;border-radius:50%;background:var(--accent);
+    border:3px solid #fff;cursor:pointer;
+  }
+  .btn{
+    display:block;width:100%;
+    padding:17px 20px;
+    border:0;border-radius:12px;
+    background:var(--accent);
+    color:#fff;
+    font-size:17px;
+    font-weight:600;
+    cursor:pointer;
+    box-shadow:0 6px 18px rgba(23,80,76,.25);
+  }
+  .btn:hover{background:var(--accent-2)}
+  .btn.ghost{
+    background:transparent;color:var(--accent);
+    border:1.5px solid var(--accent);box-shadow:none;
+  }
+  .result{margin-top:34px;display:none}
+  .result.on{display:block}
+  .score{
+    display:flex;align-items:baseline;gap:10px;
+    margin:0 0 6px;
+  }
+  .score b{font-family:Georgia,serif;font-weight:400;font-size:52px;color:var(--accent);line-height:1}
+  .score span{color:var(--muted);font-size:14px}
+  .chart{background:#fff;border-radius:18px;padding:10px;margin:18px 0 26px}
+  .chart svg{display:block;width:100%;height:auto}
+  h2{
+    font-family:Georgia,serif;font-weight:400;
+    font-size:clamp(22px,4.6vw,28px);
+    color:var(--accent);margin:34px 0 14px;
+  }
+  .card{
+    background:#fff;border-radius:16px;
+    padding:20px 20px 22px;
+    margin:0 0 16px;
+    border:1px solid var(--line);
+  }
+  .card .tag{
+    display:inline-block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+    color:#fff;background:var(--accent);border-radius:999px;padding:4px 10px;margin-bottom:10px;
+  }
+  .card .tag.soon{background:var(--muted)}
+  .card h3{font-size:18px;margin:0 0 8px;color:var(--ink)}
+  .card p{margin:0 0 14px;color:#3c4648;font-size:15px}
+  .card .go{
+    display:inline-block;text-decoration:none;
+    background:var(--warm);color:var(--accent);
+    border:1px solid var(--accent);
+    padding:10px 16px;border-radius:10px;font-weight:600;font-size:14.5px;
+  }
+  .fine{color:var(--muted);font-size:13px;margin-top:26px}
+  .actions{display:grid;gap:12px;margin-top:20px}
+  @media print{
+    body{background:#fff}
+    .btn,.actions,.rows{display:none!important}
+    .result{display:block!important}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">Психолог Дарья Адаменко</div>
+    <h1>Колесо опоры</h1>
+    <p class="lead">Восемь простых областей жизни. Отметьте, насколько вы ими удовлетворены, — от 0 до 10. Это не экзамен и не диагноз, а карта: где опора уже есть, а где её пока не хватает.</p>
+  </header>
+
+  <div class="note">
+    Отвечайте первым ощущением, не подбирайте «правильную» цифру. 0 — совсем не так, 10 — полностью так. Через две минуты увидите свою картину.
+  </div>
+
+  <div class="rows" id="rows"></div>
+
+  <button class="btn" id="show">Показать результат</button>
+
+  <section class="result" id="result">
+    <div class="score"><b id="avg">0</b><span>из 10 — средний уровень опоры</span></div>
+    <p class="lead" id="verdict"></p>
+
+    <div class="chart"><svg id="radar" viewBox="0 0 520 520" role="img" aria-label="Диаграмма сфер жизни"></svg></div>
+
+    <h2>Сильнее всего проседает</h2>
+    <div id="cards"></div>
+
+    <h2>Что дальше</h2>
+    <p class="lead">Два шага, которые не требуют ни денег, ни готовности «менять жизнь прямо сейчас».</p>
+    <div class="actions">
+      <a class="btn" href="#" id="ctaGuide">Забрать бесплатный гайд «Тревога из прошлого»</a>
+      <a class="btn ghost" href="#" id="ctaMeet">Записаться на бесплатную встречу 15–20 минут</a>
+      <button class="btn ghost" type="button" onclick="window.print()">Сохранить результат в PDF</button>
+    </div>
+
+    <p class="fine">Колесо — инструмент самопомощи, а не медицинская диагностика. Если тревога, бессонница или тяжёлые воспоминания мешают жить неделями, стоит обратиться к специалисту — и это нормально.</p>
+  </section>
+</div>
+
+<script>
+const LINKS = {
+  guide: "https://vk.ru/psiholog_adamenko",
+  meet: "https://max.ru/u/f9LHodD0cOI6M5kbyJzyh4QUk235ixYAvIkAeIXKU3JDbbXWNE-q75FLOVI"
+};
+
+const SPHERES = [
+  {
+    key: "relations",
+    short: "Отношения",
+    name: "Отношения",
+    hint: "Есть ли рядом человек, с которым спокойно и тепло",
+    low: "Близость кажется рискованной: проще держать дистанцию, чем подпустить. Так бывает, когда раньше близость причиняла боль — и это запомнилось сильнее, чем хочется.",
+    mid: "Отношения есть, но в них много напряжения: приходится следить за словами и держать оборону.",
+    high: "Рядом есть человек, с которым можно быть собой.",
+    step: "Разберём, какой сценарий повторяется и откуда он взялся.",
+    soon: "мини-курс «Отношения без качелей»"
+  },
+  {
+    key: "friends",
+    short: "Друзья",
+    name: "Друзья и поддержка",
+    hint: "Есть ли с кем поговорить по-настоящему",
+    low: "Одиноко даже среди людей: знакомых много, а поговорить по-настоящему не с кем.",
+    mid: "Кто-то рядом есть, но опереться пока не на кого.",
+    high: "Есть люди, которым можно позвонить в трудный момент.",
+    step: "Один маленький шаг к людям — без насилия над собой.",
+    soon: "практикум «Одиночество внутри»"
+  },
+  {
+    key: "calm",
+    short: "Спокойствие",
+    name: "Спокойствие",
+    hint: "Как часто вы чувствуете тревогу и напряжение",
+    low: "Тревога включается не вовремя: тело напряжено, даже когда всё спокойно. Отдых не восстанавливает, потому что внутри продолжается работа.",
+    mid: "В целом справляетесь, но периоды напряжения выбивают из колеи.",
+    high: "Вы умеете возвращать себя в спокойствие.",
+    step: "Начните с гайда «Тревога из прошлого: 5 шагов, чтобы вернуть опору».",
+    soon: ""
+  },
+  {
+    key: "no",
+    short: "Отказы",
+    name: "Умение говорить «нет»",
+    hint: "Получается ли отказывать без вины и долгих объяснений",
+    low: "Отказывать сложно: соглашаетесь, а потом злитесь на себя. Чужие ожидания громче собственных желаний.",
+    mid: "Сказать «нет» получается, но стоит больших усилий и вины.",
+    high: "Вы умеете отказывать без долгих объяснений.",
+    step: "Разберём, где вы теряете себя и как вернуть себе право на «нет».",
+    soon: "гайд «Границы без вины»"
+  },
+  {
+    key: "self",
+    short: "К себе",
+    name: "Отношение к себе",
+    hint: "Нравится ли вам человек, которым вы стали",
+    low: "Кажется, что вы недостаточно хороши и хорошее надо заслужить. Себя ругаете чаще, чем хвалите.",
+    mid: "Вы знаете себе цену, но в стрессе возвращается привычка себя обесценивать.",
+    high: "Вы относитесь к себе по-человечески, а не как к проекту.",
+    step: "Начнём с того, чей голос звучит внутри и почему он так уверен.",
+    soon: "практикум «Внутренний критик»"
+  },
+  {
+    key: "body",
+    short: "Тело",
+    name: "Тело и удовольствие",
+    hint: "Как вы относитесь к своему телу и желаниям",
+    low: "Тело воспринимается как проблема: недовольство, стыд, желание на последнем плане.",
+    mid: "С телом отношения настороженные, но интерес к себе есть.",
+    high: "Тело — часть вас, а не повод для претензий.",
+    step: "Тема тонкая — лучше разобрать лично, в безопасном темпе.",
+    soon: "консультации по сексуальности"
+  },
+  {
+    key: "meaning",
+    short: "Смысл",
+    name: "Смысл и цели",
+    hint: "Понятно ли, зачем и куда вы идёте",
+    low: "Непонятно, куда двигаться. Цели есть, а радости от них нет.",
+    mid: "Направление в целом есть, но временами накрывает «а зачем всё это».",
+    high: "У вас есть свои ответы, зачем вы это делаете.",
+    step: "Разберём, что из ваших целей действительно ваше.",
+    soon: "группа «Своя жизнь»"
+  },
+  {
+    key: "rest",
+    short: "Отдых",
+    name: "Отдых и силы",
+    hint: "Восстанавливаетесь ли вы после нагрузки",
+    low: "Отдых не восстанавливает: выходные заканчиваются, а усталость остаётся. Тело лежит, нервная система работает.",
+    mid: "Отдых есть, но его не хватает на восстановление.",
+    high: "Вы умеете восстанавливаться, а не только «переключаться».",
+    step: "Начнём с режима восстановления — по шагам, без подвигов.",
+    soon: "марафон «Возвращение ресурса»"
+  }
+];
+
+const rows = document.getElementById("rows");
+const values = {};
+
+SPHERES.forEach(function(s){
+  values[s.key] = 5;
+  const row = document.createElement("div");
+  row.className = "row";
+  row.innerHTML =
+    '<div class="labelwrap">' +
+      '<label class="name" for="r-' + s.key + '">' + s.name + '</label>' +
+      '<span class="hint">' + s.hint + '</span>' +
+    '</div>' +
+    '<div class="val" id="v-' + s.key + '">5</div>' +
+    '<input type="range" id="r-' + s.key + '" min="0" max="10" step="1" value="5" aria-label="' + s.name + '">' +
+    '<div class="ends"><span>0 — совсем не так</span><span>10 — полностью так</span></div>';
+  rows.appendChild(row);
+});
+
+function drawRadar() {
+  const svg = document.getElementById("radar");
+  const cx = 260, cy = 260, R = 140, n = SPHERES.length;
+  let out = "";
+  for (let ring = 1; ring <= 4; ring++) {
+    let pts = [];
+    for (let i = 0; i < n; i++) {
+      const a = -Math.PI / 2 + i * 2 * Math.PI / n;
+      const r = R * ring / 4;
+      pts.push((cx + r * Math.cos(a)).toFixed(1) + "," + (cy + r * Math.sin(a)).toFixed(1));
+    }
+    out += '<polygon points="' + pts.join(" ") + '" fill="none" stroke="#e3ddd2" stroke-width="1"/>';
+  }
+  for (let i = 0; i < n; i++) {
+    const a = -Math.PI / 2 + i * 2 * Math.PI / n;
+    out += '<line x1="' + cx + '" y1="' + cy + '" x2="' + (cx + R * Math.cos(a)).toFixed(1) + '" y2="' + (cy + R * Math.sin(a)).toFixed(1) + '" stroke="#e3ddd2" stroke-width="1"/>';
+  }
+  let val = [];
+  for (let i = 0; i < n; i++) {
+    const a = -Math.PI / 2 + i * 2 * Math.PI / n;
+    const r = R * values[SPHERES[i].key] / 10;
+    val.push((cx + r * Math.cos(a)).toFixed(1) + "," + (cy + r * Math.sin(a)).toFixed(1));
+  }
+  out += '<polygon points="' + val.join(" ") + '" fill="rgba(23,80,76,.18)" stroke="#17504c" stroke-width="2.5"/>';
+  for (let i = 0; i < n; i++) {
+    const a = -Math.PI / 2 + i * 2 * Math.PI / n;
+    const r = R * values[SPHERES[i].key] / 10;
+    out += '<circle cx="' + (cx + r * Math.cos(a)).toFixed(1) + '" cy="' + (cy + r * Math.sin(a)).toFixed(1) + '" r="4" fill="#17504c"/>';
+  }
+  for (let i = 0; i < n; i++) {
+    const a = -Math.PI / 2 + i * 2 * Math.PI / n;
+    const lx = cx + (R + 34) * Math.cos(a);
+    const ly = cy + (R + 34) * Math.sin(a);
+    let anchor = "middle";
+    if (Math.cos(a) > 0.3) anchor = "start";
+    if (Math.cos(a) < -0.3) anchor = "end";
+    out += '<text x="' + lx.toFixed(1) + '" y="' + (ly + 4).toFixed(1) + '" text-anchor="' + anchor + '" font-size="12.5" fill="#5c6669">' + SPHERES[i].short + '</text>';
+  }
+  svg.innerHTML = out;
+}
+
+SPHERES.forEach(function(s){
+  const input = document.getElementById("r-" + s.key);
+  input.addEventListener("input", function(){
+    values[s.key] = Number(input.value);
+    document.getElementById("v-" + s.key).textContent = input.value;
+    drawRadar();
+  });
+});
+
+function levelText(s) {
+  const v = values[s.key];
+  if (v <= 4) return s.low;
+  if (v <= 7) return s.mid;
+  return s.high;
+}
+
+document.getElementById("show").addEventListener("click", function(){
+  const list = SPHERES.map(function(s){ return { s: s, v: values[s.key] }; });
+  const avg = list.reduce(function(a, b){ return a + b.v; }, 0) / list.length;
+  document.getElementById("avg").textContent = avg.toFixed(1).replace(".", ",");
+
+  const verdict = document.getElementById("verdict");
+  if (avg >= 8) verdict.textContent = "У вас крепкая опора: большинство сфер в порядке. Задача не «чинить», а удержать и развивать то, что уже работает.";
+  else if (avg >= 5.5) verdict.textContent = "Картина рабочая, но есть перекосы: что-то держит вас сильнее, чем хотелось бы. Именно туда стоит направить внимание — не всё сразу.";
+  else verdict.textContent = "Сейчас опоры мало, и это не значит, что с вами что-то не так. Значит, что ресурса уходит больше, чем приходит. Начинать нужно с одной сферы, самой болезненной.";
+
+  const weak = list.slice().sort(function(a, b){ return a.v - b.v; }).slice(0, 2);
+  const cards = document.getElementById("cards");
+  cards.innerHTML = "";
+  weak.forEach(function(item){
+    const s = item.s;
+    const div = document.createElement("div");
+    div.className = "card";
+    div.innerHTML =
+      '<span class="tag">' + s.name + '</span>' +
+      '<h3>' + s.short + ' — ' + item.v + ' из 10</h3>' +
+      '<p>' + levelText(s) + '</p>' +
+      '<p><strong>С чего начать:</strong> ' + s.step + '</p>' +
+      '<a class="go" href="' + LINKS.meet + '" target="_blank" rel="noopener">Разобрать на встрече</a>' +
+      (s.soon ? '<p style="margin:14px 0 0"><span class="tag soon">скоро</span> ' + s.soon + '</p>' : '');
+    cards.appendChild(div);
+  });
+
+  document.getElementById("result").classList.add("on");
+  drawRadar();
+  document.getElementById("result").scrollIntoView({ behavior: "smooth", block: "start" });
+});
+
+document.getElementById("ctaGuide").href = LINKS.guide;
+document.getElementById("ctaMeet").href = LINKS.meet;
+
+drawRadar();
+</script>
+</body>
+</html>
