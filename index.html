@@ -214,7 +214,9 @@ const SPHERES = [
     mid: "Отношения есть, но в них много напряжения: приходится следить за словами и держать оборону.",
     high: "Рядом есть человек, с которым можно быть собой.",
     step: "Разберём, какой сценарий повторяется и откуда он взялся.",
-    soon: "мини-курс «Отношения без качелей»"
+    soon: "",
+    guide: "https://files.salebot.pro/uploads/file_item/file/926906/otnosheniya-bez-kacheley_f403c68d.pdf",
+    guideLabel: "Скачать гайд «Отношения без качелей»"
   },
   {
     key: "friends",
@@ -225,7 +227,9 @@ const SPHERES = [
     mid: "Кто-то рядом есть, но опереться пока не на кого.",
     high: "Есть люди, которым можно позвонить в трудный момент.",
     step: "Один маленький шаг к людям — без насилия над собой.",
-    soon: "практикум «Одиночество внутри»"
+    soon: "",
+    guide: "https://files.salebot.pro/uploads/file_item/file/926906/odinochestvo-vnutri_0707c496.pdf",
+    guideLabel: "Скачать гайд «Одиночество внутри»"
   },
   {
     key: "calm",
@@ -248,7 +252,8 @@ const SPHERES = [
     high: "Вы умеете отказывать без долгих объяснений.",
     step: "Разберём, где вы теряете себя и как вернуть себе право на «нет».",
     soon: "",
-    guide: "https://vk.ru/s/v1/doc/1Hu07bigRuSGbNX7aAZIzlO2H8nj1jjpo5sl2DTbuVSR8Tsn-Hk"
+    guide: "https://vk.ru/s/v1/doc/1Hu07bigRuSGbNX7aAZIzlO2H8nj1jjpo5sl2DTbuVSR8Tsn-Hk",
+    guideLabel: "Скачать гайд «Границы без вины»"
   },
   {
     key: "self",
@@ -259,7 +264,9 @@ const SPHERES = [
     mid: "Вы знаете себе цену, но в стрессе возвращается привычка себя обесценивать.",
     high: "Вы относитесь к себе по-человечески, а не как к проекту.",
     step: "Начнём с того, чей голос звучит внутри и почему он так уверен.",
-    soon: "практикум «Внутренний критик»"
+    soon: "",
+    guide: "https://files.salebot.pro/uploads/file_item/file/926906/vnutrenniy-kritik_257f4209.pdf",
+    guideLabel: "Скачать гайд «Внутренний критик»"
   },
   {
     key: "body",
@@ -292,7 +299,9 @@ const SPHERES = [
     mid: "Отдых есть, но его не хватает на восстановление.",
     high: "Вы умеете восстанавливаться, а не только «переключаться».",
     step: "Начнём с режима восстановления — по шагам, без подвигов.",
-    soon: "марафон «Возвращение ресурса»"
+    soon: "",
+    guide: "https://files.salebot.pro/uploads/file_item/file/926906/vozvrashchenie-resursa_deb76f67.pdf",
+    guideLabel: "Скачать гайд «Возвращение ресурса»"
   }
 ];
 
@@ -394,7 +403,7 @@ document.getElementById("show").addEventListener("click", function(){
       '<p>' + levelText(s) + '</p>' +
       '<p><strong>С чего начать:</strong> ' + s.step + '</p>' +
       '<a class="go" href="' + LINKS.meet + '" target="_blank" rel="noopener">Разобрать на встрече</a>' +
-      (s.guide ? '<p style="margin:14px 0 0"><a class="go" href="' + s.guide + '" target="_blank" rel="noopener">Скачать гайд «Границы без вины»</a></p>' : '') +
+      (s.guide ? '<p style="margin:14px 0 0"><a class="go" href="' + s.guide + '" target="_blank" rel="noopener">' + (s.guideLabel || 'Скачать гайд') + '</a></p>' : '') +
       (s.soon ? '<p style="margin:14px 0 0"><span class="tag soon">скоро</span> ' + s.soon + '</p>' : '');
     cards.appendChild(div);
   });
