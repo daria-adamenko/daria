@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="utf-8">
@@ -200,7 +200,7 @@
 
 <script>
 const LINKS = {
-  guide: "https://vk.ru/psiholog_adamenko",
+  guide: "https://vk.ru/s/v1/doc/1Hu07bigRuSGbNX7aAZIzlO2H8nj1jjpo5sl2DTbuVSR8Tsn-Hk",
   meet: "https://max.ru/u/f9LHodD0cOI6M5kbyJzyh4QUk235ixYAvIkAeIXKU3JDbbXWNE-q75FLOVI"
 };
 
@@ -247,7 +247,8 @@ const SPHERES = [
     mid: "Сказать «нет» получается, но стоит больших усилий и вины.",
     high: "Вы умеете отказывать без долгих объяснений.",
     step: "Разберём, где вы теряете себя и как вернуть себе право на «нет».",
-    soon: "гайд «Границы без вины»"
+    soon: "",
+    guide: "https://vk.ru/s/v1/doc/1Hu07bigRuSGbNX7aAZIzlO2H8nj1jjpo5sl2DTbuVSR8Tsn-Hk"
   },
   {
     key: "self",
@@ -393,6 +394,7 @@ document.getElementById("show").addEventListener("click", function(){
       '<p>' + levelText(s) + '</p>' +
       '<p><strong>С чего начать:</strong> ' + s.step + '</p>' +
       '<a class="go" href="' + LINKS.meet + '" target="_blank" rel="noopener">Разобрать на встрече</a>' +
+      (s.guide ? '<p style="margin:14px 0 0"><a class="go" href="' + s.guide + '" target="_blank" rel="noopener">Скачать гайд «Границы без вины»</a></p>' : '') +
       (s.soon ? '<p style="margin:14px 0 0"><span class="tag soon">скоро</span> ' + s.soon + '</p>' : '');
     cards.appendChild(div);
   });
