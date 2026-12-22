@@ -48,7 +48,11 @@
   .crisis h2{margin-top:0}
   .crisis ul{padding-left:20px}
   .crisis li{margin-bottom:6px}
-</style>
+  @media print{
+    .progress, .actions, .crisis, form, #show { display:none !important; }
+    .result { display:block !important; }
+    body { background:#fff; }
+  }</style>
 </head>
 <body>
 <div class="wrap">

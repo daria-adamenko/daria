@@ -67,7 +67,11 @@
   .crisis ul{padding-left:20px}
   .crisis li{margin-bottom:6px}
   .back{display:inline-block;margin-top:18px;color:var(--accent);font-weight:600;text-decoration:none;font-size:14px}
-</style>
+  @media print{
+    .progress, .actions, .crisis, form, #show { display:none !important; }
+    .result { display:block !important; }
+    body { background:#fff; }
+  }</style>
 </head>
 <body>
 <div class="wrap">
