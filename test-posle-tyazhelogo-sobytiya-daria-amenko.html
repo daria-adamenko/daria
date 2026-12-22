@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>После тяжёлого события: к кому обратиться — Дарья Адаменко</title>
+<style>
+  :root{
+    --ink:#15222a;
+    --muted:#255a62;
+    --accent:#255a62;
+    --accent-2:#0390e8;
+    --warm:#f4f1ea;
+    --soft:#48b4a5;
+    --line:rgba(37,90,98,.22);
+    --danger:#9a3b2e;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;background:var(--warm);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+    font-size:16px;line-height:1.6;
+  }
+  .wrap{max-width:720px;margin:0 auto;padding:28px 20px 64px}
+  .kicker{text-transform:uppercase;letter-spacing:.16em;font-size:11px;color:var(--muted)}
+  h1{
+    font-family:Georgia,"Times New Roman",serif;font-weight:400;
+    font-size:clamp(27px,6vw,38px);line-height:1.15;margin:10px 0 12px;color:var(--accent);
+  }
+  .lead{color:var(--muted);margin:0 0 22px;max-width:60ch}
+  .note{
+    background:var(--warm);border-left:4px solid var(--accent);
+    padding:14px 16px;border-radius:0 10px 10px 0;font-size:14.5px;margin:0 0 24px;
+  }
+  .note.danger{border-left-color:var(--danger)}
+  .progress{
+    position:sticky;top:0;z-index:5;background:var(--warm);
+    padding:10px 0 12px;font-size:13px;color:var(--muted);
+  }
+  .bar{height:6px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:6px}
+  .bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
+  .q{padding:18px 0 14px;border-bottom:1px solid var(--line)}
+  .q:last-of-type{border-bottom:0}
+  .q .num{font-family:Georgia,serif;color:var(--accent);margin-right:6px}
+  .q p{margin:0 0 12px;font-size:15.5px}
+  .opts{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+  @media(min-width:560px){.opts{grid-template-columns:repeat(4,1fr)}}
+  .opt{position:relative}
+  .opt input{position:absolute;opacity:0;width:1px;height:1px}
+  .opt span{
+    display:block;padding:10px 8px;text-align:center;
+    border:1px solid var(--line);border-radius:10px;background:var(--warm);
+    font-size:13.5px;cursor:pointer;transition:.15s;
+  }
+  .opt span:hover{border-color:var(--accent-2)}
+  .opt input:checked + span{background:var(--accent);border-color:var(--accent);color:#f4f1ea}
+  .opt input:focus-visible + span{outline:2px solid var(--accent-2);outline-offset:2px}
+  .q.miss p{color:var(--danger)}
+  .divider{height:1px;background:var(--line);margin:26px 0 10px}
+  .section-title{
+    font-family:Georgia,"Times New Roman",serif;font-weight:400;
+    font-size:22px;color:var(--accent);margin:10px 0 8px;
+  }
+  .check{display:flex;gap:10px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px;cursor:pointer}
+  .check:last-of-type{border-bottom:0}
+  .check input{width:20px;height:20px;margin-top:2px;accent-color:var(--accent);flex:0 0 auto}
+  .btn{
+    display:block;width:100%;margin-top:26px;padding:17px 20px;
+    border:0;border-radius:12px;background:var(--accent);color:#f4f1ea;
+    font-size:17px;font-weight:600;cursor:pointer;
+    box-shadow:0 6px 18px rgba(23,80,76,.25);
+  }
+  .btn:hover{background:var(--accent-2)}
+  .btn.ghost{background:transparent;color:var(--accent);border:1.5px solid var(--accent);box-shadow:none}
+  .result{display:none;margin-top:32px}
+  .result.on{display:block}
+  .score{display:flex;align-items:baseline;gap:10px;margin:0 0 4px}
+  .score b{font-family:Georgia,serif;font-weight:400;font-size:50px;color:var(--accent);line-height:1}
+  .score span{color:var(--muted);font-size:14px}
+  h2{
+    font-family:Georgia,serif;font-weight:400;font-size:clamp(21px,4.4vw,26px);
+    color:var(--accent);margin:32px 0 14px;
+  }
+  .card{background:var(--warm);border:1px solid var(--line);border-radius:16px;padding:20px;margin:0 0 14px}
+  .card .tag{
+    display:inline-block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+    color:#f4f1ea;background:var(--accent);border-radius:999px;padding:4px 10px;margin-bottom:10px;
+  }
+  .card.urgent{border-left:5px solid var(--danger)}
+  .card.urgent .tag{background:var(--danger)}
+  .card h3{margin:0 0 8px;font-size:18px}
+  .card p{margin:0 0 12px;color:#3c4648;font-size:15px}
+  .card ul{margin:0 0 14px;padding-left:20px;color:#3c4648;font-size:15px}
+  .card li{margin-bottom:6px}
+  .go{
+    display:inline-block;text-decoration:none;background:var(--warm);color:var(--accent);
+    border:1px solid var(--accent);padding:10px 16px;border-radius:10px;font-weight:600;font-size:14.5px;margin:4px 6px 4px 0;
+  }
+  .actions{display:grid;gap:12px;margin-top:18px}
+  .fine{color:var(--muted);font-size:13px;margin-top:24px}
+  .crisis{background:var(--warm);border:1px solid var(--line);border-left:4px solid var(--danger);border-radius:0 14px 14px 0;padding:18px 20px;margin:30px 0 0;font-size:14.5px}
+  .crisis h2{margin:0 0 8px;font-size:20px;color:var(--accent)}
+  .crisis p{margin:0 0 10px;color:#3c4648}
+  .crisis ul{margin:0;padding-left:20px;color:#3c4648}
+  .crisis li{margin:6px 0}
+  @media print{
+    body{background:var(--warm)}
+    .progress,.opts,.btn,.q,.check,.crisis{display:none!important}
+    .result{display:block!important}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">Психолог Дарья Адаменко</div>
+    <h1>После тяжёлого события</h1>
+    <p class="lead">12 вопросов о том, что происходит с вами в последний месяц, и короткий ориентир: достаточно ли поддержки психолога или стоит подключить врача.</p>
+    <div class="note">
+      Отвечайте про последний месяц. Здесь нет правильных ответов — чем честнее, тем полезнее результат. Это самопроверка, а не экзамен.
+    </div>
+    <div class="note danger">
+      Если прямо сейчас есть угроза жизни или безопасности — звоните <strong>112</strong> или <strong>103</strong>. Это бесплатно и круглосуточно.
+    </div>
+  </header>
+
+  <div class="progress">
+    <span id="pcount">Отвечено 0 из 12</span>
+    <div class="bar"><i id="pfill"></i></div>
+  </div>
+
+  <form id="quiz"></form>
+  <button class="btn" id="show" type="button">Показать результат</button>
+
+  <section class="result" id="result">
+    <div id="urgentBox"></div>
+    <div class="score"><b id="total">0</b><span>из 36 — выраженность симптомов</span></div>
+    <p class="lead" id="verdict"></p>
+
+    <h2>Что это значит</h2>
+    <div id="meaning"></div>
+
+    <h2>Что делать дальше</h2>
+    <div id="steps"></div>
+
+    <h2>С кем можно начать</h2>
+    <div id="helpers"></div>
+
+    <div class="actions">
+      <a class="btn" href="#" id="ctaGuide">Забрать бесплатный гайд «Тревога из прошлого»</a>
+      <a class="btn ghost" href="#" id="ctaMeet">Разобрать на встрече 15–20 минут</a>
+      <button class="btn ghost" type="button" onclick="window.print()">Сохранить результат в PDF</button>
+    </div>
+
+    <p class="fine">Эта самопроверка помогает собрать наблюдения и выбрать следующий шаг. Она не заменяет разговор со специалистом.</p>
+  </section>
+
+  <section class="crisis">
+    <h2>Если сейчас тяжело</h2>
+    <p>Если есть угроза жизни или безопасности, звоните <strong>112</strong> или <strong>103</strong>. Это бесплатно и круглосуточно.</p>
+    <ul>
+      <li>Экстренная психологическая помощь МЧС России: <strong>8 (495) 989-50-50</strong> — круглосуточно, бесплатно.</li>
+      <li>Телефон доверия для детей, подростков и их родителей: <strong>8-800-2000-122</strong> — круглосуточно, анонимно, бесплатно.</li>
+      <li>Единый телефон доверия психологической помощи: <strong>8-800-100-49-94</strong> — круглосуточно, бесплатно.</li>
+    </ul>
+  </section>
+</div>
+
+<script>
+const LINKS = {
+  guide: "https://vk.ru/psiholog_adamenko",
+  meet: "https://max.ru/u/f9LHodD0cOI6M5kbyJzyh4QUk235ixYAvIkAeIXKU3JDbbXWNE-q75FLOVI"
+};
+
+const ANSWERS = [
+  { v: 0, label: "Почти никогда" },
+  { v: 1, label: "Иногда" },
+  { v: 2, label: "Часто" },
+  { v: 3, label: "Почти всегда" }
+];
+
+const QUESTIONS = [
+  "Непрошеные воспоминания о событии возвращаются сами собой.",
+  "Снятся сны о произошедшем или повторяется один и тот же тревожный сон.",
+  "Кажется, что событие происходит снова: я снова в том месте, слышу звуки, чувствую запах.",
+  "При напоминании о событии накрывает сильная тревога, страх или паника.",
+  "Стараюсь не думать о произошедшем, отвлекаюсь, не даю себе вспоминать.",
+  "Обхожу места, людей, разговоры и вещи, которые напоминают о событии.",
+  "Мне трудно испытывать радость, интерес, нежность; многое стало безразлично.",
+  "Держится вина, злость, стыд или мысль, что я плохой или сделал(а) всё не так.",
+  "Люди вокруг кажутся далёкими, не хочется быть с кем-то; я чувствую себя отрезанным(ой).",
+  "Легко вздрагиваю от резких звуков, настороже, трудно расслабиться.",
+  "Раздражительность, вспышки гнева, желание «вырваться» или защищаться.",
+  "Трудно спать, мысли не выключаются, просыпаюсь разбитым(ой)."
+];
+
+const DURATION = [
+  { label: "меньше двух недель", value: 0 },
+  { label: "от двух недель до месяца", value: 1 },
+  { label: "больше месяца", value: 2 }
+];
+
+const IMPACT = [
+  { label: "почти не мешает", value: 0 },
+  { label: "немного мешает", value: 1 },
+  { label: "заметно мешает", value: 2 },
+  { label: "сильно мешает", value: 3 }
+];
+
+const RED_FLAGS = [
+  { id: "rf-self", label: "Были мысли причинить вред себе или другому человеку, или ощущение, что без меня всем будет легче." },
+  { id: "rf-reality", label: "Бывают моменты, когда теряется связь с реальностью: голоса, видения, непонимание, где я, или «выпадение» на несколько часов." },
+  { id: "rf-neuro", label: "После тяжёлого события была травма головы или потеря сознания; бывают судороги, сильные головные боли, онемение, проблемы со зрением или речью." },
+  { id: "rf-substance", label: "Есть сильная тяга к алкоголю, наркотикам или лекарствам, чтобы «отключиться», или уже были случаи зависимости." }
+];
+
+const quiz = document.getElementById("quiz");
+
+QUESTIONS.forEach(function(text, idx){
+  const q = document.createElement("div");
+  q.className = "q";
+  q.dataset.q = idx;
+  let html = '<p><span class="num">' + (idx + 1) + '.</span>' + text + '</p><div class="opts">';
+  ANSWERS.forEach(function(a, i){
+    const id = "q" + idx + "_" + i;
+    html += '<label class="opt" for="' + id + '"><input type="radio" id="' + id + '" name="q' + idx + '" value="' + a.v + '"><span>' + a.label + '</span></label>';
+  });
+  html += '</div>';
+  q.innerHTML = html;
+  quiz.appendChild(q);
+});
+
+function radioBlock(title, name, items) {
+  let html = '<div class="divider"></div><div class="q" data-meta="' + name + '"><p><strong>' + title + '</strong></p><div class="opts">';
+  items.forEach(function(item, i){
+    const id = name + "_" + i;
+    html += '<label class="opt" for="' + id + '"><input type="radio" id="' + id + '" name="' + name + '" value="' + item.value + '"><span>' + item.label + '</span></label>';
+  });
+  html += '</div></div>';
+  return html;
+}
+
+quiz.insertAdjacentHTML("beforeend", radioBlock("Как давно это началось?", "duration", DURATION));
+quiz.insertAdjacentHTML("beforeend", radioBlock("Насколько это мешает жить, работать или общаться?", "impact", IMPACT));
+
+let redHtml = '<div class="divider"></div><div class="section-title">Отметьте, если это про вас</div><p class="lead" style="margin-bottom:8px">Эти отметки не входят в общий балл, но на них стоит обратить особое внимание.</p>';
+RED_FLAGS.forEach(function(rf){
+  redHtml += '<label class="check" for="' + rf.id + '"><input type="checkbox" id="' + rf.id + '"><span>' + rf.label + '</span></label>';
+});
+quiz.insertAdjacentHTML("beforeend", redHtml);
+
+function updateProgress(){
+  const total = QUESTIONS.length;
+  let answered = 0;
+  for (let i = 0; i < total; i++) {
+    if (quiz.querySelector('input[name="q' + i + '"]:checked')) answered++;
+  }
+  document.getElementById("pcount").textContent = "Отвечено " + answered + " из " + total;
+  document.getElementById("pfill").style.width = Math.round(answered / total * 100) + "%";
+}
+
+quiz.addEventListener("change", function(e){
+  if (e.target && e.target.type === "radio") updateProgress();
+});
+
+document.getElementById("show").addEventListener("click", function(){
+  let total = 0;
+  let firstMiss = null;
+  for (let i = 0; i < QUESTIONS.length; i++) {
+    const sel = quiz.querySelector('input[name="q' + i + '"]:checked');
+    const q = quiz.querySelector('.q[data-q="' + i + '"]');
+    if (q) q.classList.remove("miss");
+    if (!sel) {
+      if (q) q.classList.add("miss");
+      if (!firstMiss) firstMiss = q;
+    } else {
+      total += parseInt(sel.value, 10);
+    }
+  }
+  const dur = quiz.querySelector('input[name="duration"]:checked');
+  const imp = quiz.querySelector('input[name="impact"]:checked');
+  if (!dur) {
+    const d = quiz.querySelector('.q[data-meta="duration"]');
+    if (d) d.classList.add("miss");
+    if (!firstMiss) firstMiss = d;
+  }
+  if (!imp) {
+    const im = quiz.querySelector('.q[data-meta="impact"]');
+    if (im) im.classList.add("miss");
+    if (!firstMiss) firstMiss = im;
+  }
+  if (firstMiss) {
+    firstMiss.scrollIntoView({ behavior: "smooth", block: "center" });
+    return;
+  }
+
+  const duration = parseInt(dur.value, 10);
+  const impact = parseInt(imp.value, 10);
+  const flags = RED_FLAGS.filter(function(rf){ return document.getElementById(rf.id).checked; });
+  const hasFlags = flags.length > 0;
+
+  document.getElementById("total").textContent = total;
+
+  const urgentBox = document.getElementById("urgentBox");
+  if (hasFlags) {
+    urgentBox.innerHTML = '<div class="card urgent"><span class="tag">Сначала к врачу</span><h3>В ваших ответах есть то, что требует врачебной оценки</h3><p>Пожалуйста, сначала обратитесь к врачу-психиатру или неврологу (а при угрозе жизни или безопасности — в 112 или 103). Психолог может быть рядом, но не вместо врача.</p><ul>' +
+      flags.map(function(f){ return '<li>' + f.label + '</li>'; }).join('') +
+      '</ul><p>Если есть мысли о причинении вреда себе или другому — не оставайтесь с этим один на один, позвоните 112 или 103.</p></div>';
+  } else {
+    urgentBox.innerHTML = '';
+  }
+
+  let verdict = "";
+  let meaning = "";
+  let level = "mild";
+
+  if (total >= 24 || (total >= 16 && duration >= 2 && impact >= 2)) {
+    level = "high";
+    verdict = "Похоже на выраженные признаки посттравматического стресса. Такой уровень обычно требует помощи врача-психотерапевта или психиатра.";
+    meaning = "Симптомы занимают много места и могут долго не проходить сами. Врач-психотерапевт или психиатр поможет оценить состояние и подобрать помощь. Психологическая работа возможна параллельно, в паре с врачом.";
+  } else if (total >= 12 || (duration >= 2 && impact >= 2)) {
+    level = "mid";
+    verdict = "Есть заметные признаки посттравматического стресса. Стоит обсудить это со специалистом: с чего начать и какая поддержка нужна именно вам.";
+    meaning = "На этом уровне психолог уже может быть полезен: помочь разобраться в симптомах, вернуть опору и снизить напряжение. Если симптомы выражены или держатся больше месяца, имеет смысл также консультация врача-психотерапевта или психиатра.";
+  } else {
+    level = "mild";
+    verdict = "Отдельные признаки стрессовой реакции. Это может быть нормальная реакция на тяжёлое событие — особенно если прошло меньше месяца.";
+    meaning = "Психика перерабатывает произошедшее. Помогают сон, режим, поддержка близких, меньше давления на себя и бережное отношение к тому, что вы пережили. Если симптомы усиливаются или не проходят больше месяца — обратитесь к специалисту.";
+  }
+
+  if (duration === 0) {
+    meaning += " Сейчас прошло меньше двух недель: острая реакция может меняться. Если тяжело — не ждите, обратитесь за поддержкой.";
+  }
+
+  document.getElementById("verdict").textContent = verdict;
+  document.getElementById("meaning").innerHTML = '<div class="card"><span class="tag">' + (level === "high" ? "Высокая выраженность" : level === "mid" ? "Заметные признаки" : "Умеренная реакция") + '</span><p>' + meaning + '</p></div>';
+
+  const steps = [];
+  if (hasFlags) {
+    steps.push("Сначала — к врачу-психиатру или неврологу; при непосредственной угрозе жизни или безопасности — 112 или 103.");
+    steps.push("Возьмите с собой список симптомов и вопросы, которые хотите задать врачу.");
+    steps.push("Психологическая поддержка возможна параллельно, с согласия и по рекомендации врача.");
+  } else if (level === "high") {
+    steps.push("Запишитесь к врачу-психотерапевту или психиатру для оценки состояния.");
+    steps.push("Сохраните этот результат и покажите его врачу — вместе проще собрать картину.");
+    steps.push("Психолог может работать рядом с врачом: помочь с напряжением, сном, избеганием и возвращением опоры.");
+  } else if (level === "mid") {
+    steps.push("Обсудите результат с психологом: что усиливает симптомы, что помогает и с чего начать.");
+    steps.push("Если симптомы выражены или держатся больше месяца — запишитесь на консультацию врача-психотерапевта или психиатра.");
+    steps.push("Верните базовую опору: сон, еда, движение, контакт с близкими, ритм дня.");
+  } else {
+    steps.push("Дайте себе время: реакция на тяжёлое событие не всегда проходит быстро.");
+    steps.push("Сохраните режим сна и поддержку близких; уберите лишние требования к себе.");
+    steps.push("Если симптомы не проходят больше месяца или усиливаются — обратитесь к специалисту.");
+  }
+  document.getElementById("steps").innerHTML = '<div class="card"><ul>' + steps.map(function(s){ return '<li>' + s + '</li>'; }).join('') + '</ul></div>';
+
+  const helperHtml = [];
+  helperHtml.push('<div class="card"><span class="tag">Психолог</span><h3>Когда можно начать с психолога</h3><p>Психолог помогает разобраться в симптомах, вернуть опору, снизить тревогу и напряжение, научиться справляться с воспоминаниями и избеганием. Это не заменяет врачебную оценку, но может быть очень полезной поддержкой.</p><a class="go" href="' + LINKS.meet + '" target="_blank" rel="noopener">Записаться на вводную встречу</a></div>');
+  helperHtml.push('<div class="card"><span class="tag">Врач-психотерапевт или психиатр</span><h3>Когда нужна врачебная оценка</h3><p>Если симптомы выражены, держатся больше месяца, сильно мешают жизни или есть отметки из блока «Сначала к врачу» — обратитесь к врачу-психотерапевту или психиатру. Он оценит состояние и при необходимости подберёт лечение.</p></div>');
+  helperHtml.push('<div class="card"><span class="tag">Невролог и нарколог</span><h3>Если есть отдельные медицинские вопросы</h3><p>После травмы головы или потери сознания, при судорогах, сильных головных болях, онемении, проблемах со зрением или речью нужен невролог. При зависимости от алкоголя, наркотиков или лекарств — нарколог.</p></div>');
+  helperHtml.push('<div class="card"><span class="tag">С чем я работаю</span><h3>Границы моей работы</h3><p>Я работаю со взрослыми 18+: тревога, отношения, последствия психотравмы. При выраженных симптомах и состояниях, требующих помощи врача, работаю в паре с психиатром или психотерапевтом. С зависимостями и острыми состояниями одна не работаю — здесь нужны профильные специалисты.</p></div>');
+  document.getElementById("helpers").innerHTML = helperHtml.join("");
+
+  document.getElementById("result").classList.add("on");
+  document.getElementById("result").scrollIntoView({ behavior: "smooth", block: "start" });
+});
+
+document.getElementById("ctaGuide").href = LINKS.guide;
+document.getElementById("ctaMeet").href = LINKS.meet;
+updateProgress();
+</script>
+</body>
+</html>
