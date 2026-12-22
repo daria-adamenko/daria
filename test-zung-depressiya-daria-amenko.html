@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тест: шкала самооценки депрессии Занга — психолог Дарья Адаменко</title>
+<style>
+  :root{--bg:#f4f1ea;--ink:#15222a;--muted:#255a62;--accent:#255a62;--accent-2:#0390e8;--soft:#48b4a5;--line:rgba(37,90,98,.22);--danger:#9a3b2e}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;font-size:16px;line-height:1.6}
+  .wrap{max-width:740px;margin:0 auto;padding:28px 20px 64px}
+  .kicker{text-transform:uppercase;letter-spacing:.16em;font-size:11px;color:var(--muted)}
+  h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(28px,6vw,40px);line-height:1.15;margin:10px 0 12px;color:var(--accent)}
+  .lead{color:var(--muted);margin:0 0 22px;max-width:62ch}
+  .note{background:rgba(255,255,255,.55);border:1px solid var(--line);border-left:4px solid var(--accent);padding:14px 16px;border-radius:0 10px 10px 0;font-size:14.5px;margin:0 0 24px}
+  .alert{display:none;background:rgba(154,59,46,.1);border:1px solid var(--danger);border-left:5px solid var(--danger);border-radius:0 12px 12px 0;padding:16px 18px;margin:0 0 20px}
+  .alert.on{display:block}
+  .alert strong{color:var(--danger)}
+  .progress{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 12px;font-size:13px;color:var(--muted)}
+  .bar{height:6px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:6px}
+  .bar i{display:block;height:100%;width:0;background:var(--accent-2);transition:width .25s}
+  .q{padding:18px 0 14px;border-bottom:1px solid var(--line)}
+  .q:last-of-type{border-bottom:0}
+  .q .num{font-family:Georgia,serif;color:var(--accent);margin-right:6px}
+  .q p{margin:0 0 12px;font-size:15.5px}
+  .opts{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+  @media(min-width:640px){.opts{grid-template-columns:repeat(4,1fr)}}
+  .opt{position:relative}
+  .opt input{position:absolute;opacity:0;width:1px;height:1px}
+  .opt span{display:block;height:100%;padding:10px 8px;text-align:center;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.75);font-size:13px;cursor:pointer;transition:.15s;line-height:1.3}
+  .opt span:hover{border-color:var(--accent-2)}
+  .opt input:checked + span{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+  .opt input:focus-visible + span{outline:2px solid var(--accent-2);outline-offset:2px}
+  .q.miss p{color:var(--danger)}
+  .btn{display:block;width:100%;margin-top:26px;padding:17px 20px;border:0;border-radius:12px;background:var(--accent);color:var(--bg);font-size:17px;font-weight:600;cursor:pointer;box-shadow:0 6px 18px rgba(21,34,42,.16)}
+  .btn:hover{background:var(--accent-2)}
+  .btn.ghost{background:transparent;color:var(--accent);border:1.5px solid var(--accent);box-shadow:none}
+  .result{display:none;margin-top:32px}
+  .result.on{display:block}
+  .score{display:flex;align-items:baseline;gap:10px;margin:0 0 4px}
+  .score b{font-family:Georgia,serif;font-weight:400;font-size:50px;color:var(--accent);line-height:1}
+  .score span{color:var(--muted);font-size:14px}
+  .sub{font-size:13px;color:var(--muted);margin:0 0 6px}
+  h2{font-family:Georgia,serif;font-weight:400;font-size:clamp(21px,4.4vw,26px);color:var(--accent);margin:32px 0 14px}
+  .card{background:rgba(255,255,255,.55);border:1px solid var(--line);border-radius:16px;padding:20px;margin:0 0 14px}
+  .card .tag{display:inline-block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--bg);background:var(--accent);border-radius:999px;padding:4px 10px;margin-bottom:10px}
+  .card h3{margin:0 0 8px;font-size:18px}
+  .card p{margin:0 0 12px;font-size:15px}
+  .actions{display:grid;gap:10px;margin:10px 0 16px}
+  .actions .btn{margin-top:0}
+  .fine{font-size:13px;color:var(--muted);margin:14px 0 0}
+  .crisis{margin-top:34px;padding-top:22px;border-top:1px solid var(--line);font-size:14.5px}
+  .crisis h2{margin-top:0}
+  .crisis ul{padding-left:20px}
+  .crisis li{margin-bottom:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="kicker">Психолог Дарья Адаменко</div>
+  <h1>Шкала самооценки депрессии Занга</h1>
+  <p class="lead">20 утверждений о том, как вы чувствовали себя в течение последней недели. Шкала помогает заметить выраженность депрессивных симптомов и вовремя выбрать следующий шаг.</p>
+  <div class="note"><strong>Важно:</strong> это скрининг, а не диагноз. Он не заменяет консультацию врача или психотерапевта. Если вы думаете о том, чтобы причинить себе вред, или состояние резко ухудшилось — звоните <strong>112</strong> или <strong>103</strong>.</div>
+</header>
+
+<div class="progress"><span id="pcount">Отвечено 0 из 20</span><div class="bar"><i id="pfill"></i></div></div>
+<form id="quiz"></form>
+<button class="btn" id="show" type="button">Показать результат</button>
+
+<section class="result" id="result">
+  <div class="alert" id="urgent"></div>
+  <div class="score"><b id="total">0</b><span>из 100 — индекс депрессии</span></div>
+  <p class="sub" id="raw"></p>
+  <p class="lead" id="verdict"></p>
+  <h2>Что это значит</h2>
+  <div id="meaning"></div>
+  <h2>С чего начать</h2>
+  <div class="actions">
+    <a class="btn" href="https://vk.ru/psiholog_adamenko" target="_blank" rel="noopener">Забрать бесплатный гайд «Тревога из прошлого»</a>
+    <a class="btn ghost" href="https://max.ru/u/f9LHodD0cOI6M5kbyJzyh4QUk235ixYAvIkAeIXKU3JDbbXWNE-q75FLOVI" target="_blank" rel="noopener">Разобрать на встрече 15–20 минут</a>
+    <button class="btn ghost" type="button" onclick="window.print()">Сохранить результат в PDF</button>
+  </div>
+  <p class="fine">Депрессия — это состояние, которое лечится. Психолог помогает разобраться в причинах и опорах, а при выраженных симптомах важно также обратиться к врачу-психотерапевту или психиатру.</p>
+</section>
+
+<section class="crisis">
+  <h2>Если сейчас тяжело</h2>
+  <p>Если есть угроза жизни или безопасности, звоните <strong>112</strong> или <strong>103</strong>. Это бесплатно и круглосуточно.</p>
+  <ul>
+    <li>Экстренная психологическая помощь МЧС России: <strong>8 (495) 989-50-50</strong> — круглосуточно, бесплатно.</li>
+    <li>Телефон доверия для детей, подростков и их родителей: <strong>8-800-2000-122</strong> — круглосуточно, анонимно, бесплатно.</li>
+    <li>Единый телефон доверия психологической помощи: <strong>8-800-100-49-94</strong> — круглосуточно, бесплатно.</li>
+  </ul>
+  <p style="margin:12px 0 0"><a href="testy-daria-amenko.html" style="color:var(--accent);font-weight:600">← Все тесты и самопроверки</a></p>
+</section>
+</div>
+
+<script>
+const OPTIONS = ["Редко", "Иногда", "Часто", "Большую часть времени или постоянно"];
+const QUESTIONS = [
+  {q:"Я чувствую подавленность и испытываю печаль.", direct:true},
+  {q:"Утром я чувствую себя лучше всего.", direct:false},
+  {q:"Я плачу или близок(близка) к этому.", direct:true},
+  {q:"Я плохо сплю ночью.", direct:true},
+  {q:"Я ем столько же, сколько и раньше.", direct:false},
+  {q:"Мне приятно смотреть на привлекательных людей, разговаривать с ними, находиться рядом.", direct:false},
+  {q:"Я замечаю, что теряю вес.", direct:true},
+  {q:"Меня беспокоят запоры.", direct:true},
+  {q:"Моё сердце бьётся быстрее, чем обычно.", direct:true},
+  {q:"Я чувствую усталость без видимой причины.", direct:true},
+  {q:"Я мыслю так же ясно, как и раньше.", direct:false},
+  {q:"Мне легко делать то, что я умею.", direct:false},
+  {q:"Я чувствую беспокойство и не могу усидеть на месте.", direct:true},
+  {q:"У меня есть надежды на будущее.", direct:false},
+  {q:"Я более раздражителен(раздражительна), чем обычно.", direct:true},
+  {q:"Мне легко принимать решения.", direct:false},
+  {q:"Я чувствую себя полезным(полезной) и необходимым(необходимой).", direct:false},
+  {q:"Я живу полной и интересной жизнью.", direct:false},
+  {q:"Я чувствую, что другим людям станет лучше, если я умру.", direct:true},
+  {q:"Меня до сих пор радует то, что радовало всегда.", direct:false}
+];
+
+const quiz = document.getElementById("quiz");
+QUESTIONS.forEach((item, i) => {
+  const div = document.createElement("div");
+  div.className = "q";
+  div.innerHTML = '<p><span class="num">' + (i + 1) + '.</span>' + item.q + '</p><div class="opts">' +
+    OPTIONS.map((opt, j) => '<label class="opt"><input type="radio" name="q' + i + '" value="' + j + '"><span>' + opt + '</span></label>').join('') + '</div>';
+  quiz.appendChild(div);
+});
+
+function answeredCount(){ return QUESTIONS.filter((_, i) => document.querySelector('input[name="q' + i + '"]:checked')).length; }
+function updateProgress(){
+  const n = answeredCount();
+  document.getElementById("pcount").textContent = "Отвечено " + n + " из 20";
+  document.getElementById("pfill").style.width = (n / 20 * 100) + "%";
+  document.querySelectorAll(".q").forEach((el, i) => {
+    if (document.querySelector('input[name="q' + i + '"]:checked')) el.classList.remove("miss");
+  });
+}
+quiz.addEventListener("change", updateProgress);
+
+document.getElementById("show").addEventListener("click", () => {
+  if (answeredCount() < 20) {
+    document.querySelectorAll(".q").forEach((el, i) => {
+      if (!document.querySelector('input[name="q' + i + '"]:checked')) el.classList.add("miss");
+    });
+    const firstMiss = document.querySelector(".q.miss");
+    if (firstMiss) firstMiss.scrollIntoView({behavior:"smooth", block:"center"});
+    return;
+  }
+  let raw = 0, suicide = false;
+  QUESTIONS.forEach((item, i) => {
+    const v = Number(document.querySelector('input[name="q' + i + '"]:checked').value);
+    raw += item.direct ? (v + 1) : (4 - v);
+    if (i === 18 && v > 0) suicide = true;
+  });
+  const index = Math.round(raw / 80 * 100);
+  document.getElementById("total").textContent = index;
+  document.getElementById("raw").textContent = "Сумма баллов по шкале: " + raw + " из 80 · индекс депрессии: " + index + " из 100";
+  let verdict = "", html = "";
+  if (index < 50) {
+    verdict = "Нормальное состояние.";
+    html = '<div class="card"><span class="tag">Норма</span><h3>20–49 баллов индекса</h3><p>Выраженных депрессивных симптомов не выявлено. Если отдельные пункты всё же беспокоят, присмотритесь к ним: сон, энергия, интерес к делам.</p></div>';
+  } else if (index < 60) {
+    verdict = "Легкое депрессивное расстройство.";
+    html = '<div class="card"><span class="tag">Легкое расстройство</span><h3>50–59 баллов индекса</h3><p>Есть симптомы, которые уже заметны, но пока не мешают жить в полную силу.</p><p><strong>С чего начать:</strong> поддержите сон, движение и общение. Если состояние не улучшается, обсудите его с психологом.</p></div>';
+  } else if (index < 70) {
+    verdict = "Депрессивное расстройство средней степени тяжести.";
+    html = '<div class="card"><span class="tag">Средняя степень</span><h3>60–69 баллов индекса</h3><p>Симптомы достаточно выражены и могут сказываться на настроении, энергии и отношениях.</p><p><strong>С чего начать:</strong> не откладывайте помощь. Имеет смысл записаться к психологу или врачу-психотерапевту для полноценной оценки.</p></div>';
+  } else {
+    verdict = "Депрессивное расстройство тяжелой степени тяжести.";
+    html = '<div class="card"><span class="tag">Тяжелая степень</span><h3>70 баллов индекса и выше</h3><p>Симптомы выражены сильно. Это не про «слабость»: при таком уровне нужна профессиональная медицинская помощь.</p><p><strong>С чего начать:</strong> обратитесь к врачу-психотерапевту или психиатру в ближайшее время. Если есть мысли о суициде или вы не можете обеспечить свою безопасность — звоните <strong>112</strong> или <strong>103</strong>.</p></div>';
+  }
+  document.getElementById("verdict").textContent = verdict;
+  document.getElementById("meaning").innerHTML = html;
+  const urgent = document.getElementById("urgent");
+  if (suicide || index >= 60) {
+    urgent.innerHTML = '<strong>Важно:</strong> ' + (suicide ? 'вы отметили, что чувствуете, будто другим людям станет лучше, если я умру. ' : '') +
+      'Если сейчас есть угроза жизни или вы чувствуете, что не справляетесь, звоните <strong>112</strong> или <strong>103</strong> — круглосуточно и бесплатно. Экстренная психологическая помощь МЧС России: <strong>8 (495) 989-50-50</strong>.';
+    urgent.classList.add("on");
+  } else {
+    urgent.classList.remove("on");
+  }
+  document.getElementById("result").classList.add("on");
+  document.getElementById("result").scrollIntoView({behavior:"smooth", block:"start"});
+});
+</script>
+</body>
+</html>
