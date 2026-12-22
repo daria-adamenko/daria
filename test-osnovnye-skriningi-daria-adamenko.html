@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Основные скрининги — психолог Дарья Адаменко</title>
+<style>
+  :root{
+    --bg:#f4f1ea;--ink:#15222a;--muted:#255a62;--accent:#255a62;--accent-2:#0390e8;
+    --soft:#48b4a5;--line:rgba(37,90,98,.22);--danger:#9a3b2e;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;font-size:16px;line-height:1.6}
+  .wrap{max-width:740px;margin:0 auto;padding:28px 20px 64px}
+  .kicker{text-transform:uppercase;letter-spacing:.16em;font-size:11px;color:var(--muted)}
+  h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(28px,6vw,40px);line-height:1.15;margin:10px 0 12px;color:var(--accent)}
+  .lead{color:var(--muted);margin:0 0 22px;max-width:62ch}
+  .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+  .tabs button{border:1px solid var(--line);background:rgba(255,255,255,.7);color:var(--accent);border-radius:999px;padding:8px 14px;font:inherit;font-size:13.5px;cursor:pointer}
+  .tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+  .tabs button:focus-visible{outline:2px solid var(--accent-2);outline-offset:2px}
+  .note{background:rgba(255,255,255,.55);border:1px solid var(--line);border-left:4px solid var(--accent);padding:14px 16px;border-radius:0 10px 10px 0;font-size:14.5px;margin:0 0 24px}
+  h2{font-family:Georgia,serif;font-weight:400;font-size:clamp(24px,5vw,32px);line-height:1.2;color:var(--accent);margin:0 0 10px}
+  .progress{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 12px;font-size:13px;color:var(--muted)}
+  .bar{height:6px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:6px}
+  .bar i{display:block;height:100%;width:0;background:var(--accent-2);transition:width .25s}
+  .q{padding:18px 0 14px;border-bottom:1px solid var(--line)}
+  .q:last-of-type{border-bottom:0}
+  .q .num{font-family:Georgia,serif;color:var(--accent);margin-right:6px}
+  .q p{margin:0 0 12px;font-size:15.5px}
+  .opts{display:grid;grid-template-columns:1fr;gap:8px}
+  @media(min-width:620px){.opts{grid-template-columns:repeat(4,1fr)}.opts.two{grid-template-columns:repeat(3,1fr)}}
+  .opt{position:relative}
+  .opt input{position:absolute;opacity:0;width:1px;height:1px}
+  .opt span{display:block;height:100%;padding:10px 8px;text-align:center;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.75);font-size:13px;cursor:pointer;transition:.15s;line-height:1.35}
+  .opt span:hover{border-color:var(--accent-2)}
+  .opt input:checked + span{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+  .opt input:focus-visible + span{outline:2px solid var(--accent-2);outline-offset:2px}
+  .q.miss p{color:var(--danger)}
+  .btn{display:block;width:100%;margin-top:26px;padding:17px 20px;border:0;border-radius:12px;background:var(--accent);color:var(--bg);font-size:17px;font-weight:600;cursor:pointer;box-shadow:0 6px 18px rgba(21,34,42,.16)}
+  .btn:hover{background:var(--accent-2)}
+  .btn.ghost{background:transparent;color:var(--accent);border:1.5px solid var(--accent);box-shadow:none}
+  .result{display:none;margin-top:32px}
+  .result.on{display:block}
+  .score{display:flex;align-items:baseline;gap:10px;margin:0 0 4px}
+  .score b{font-family:Georgia,serif;font-weight:400;font-size:50px;color:var(--accent);line-height:1}
+  .score span{color:var(--muted);font-size:14px}
+  .card{background:rgba(255,255,255,.55);border:1px solid var(--line);border-radius:16px;padding:20px;margin:14px 0}
+  .card .tag{display:inline-block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--bg);background:var(--accent);border-radius:999px;padding:4px 10px;margin-bottom:10px}
+  .card h3{margin:0 0 8px;font-size:18px}
+  .card p{margin:0 0 12px;font-size:15px}
+  .actions{display:grid;gap:10px;margin:10px 0 16px}
+  .actions .btn{margin-top:0}
+  .fine{font-size:13px;color:var(--muted);margin:14px 0 0}
+  .crisis{margin-top:34px;padding-top:22px;border-top:1px solid var(--line);font-size:14.5px}
+  .crisis h2{margin-top:0;font-size:24px}
+  .crisis ul{padding-left:20px}
+  .crisis li{margin-bottom:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="kicker">Психолог Дарья Адаменко</div>
+  <h1>Основные скрининги</h1>
+  <p class="lead">Четыре коротких опросника, которые помогают заметить, где сейчас особенно трудно: тревога, телесные симптомы, сон и отношение к себе.</p>
+  <div class="note"><strong>Важно:</strong> это самопроверки, а не диагноз. Результат — повод присмотреться к состоянию и при необходимости обсудить его со специалистом. Если есть угроза жизни — звоните <strong>112</strong> или <strong>103</strong>.</div>
+  <div class="tabs" role="tablist" aria-label="Выбор опросника">
+    <button type="button" role="tab" data-test="gad7">Тревога · GAD-7</button>
+    <button type="button" role="tab" data-test="phq15">Тело · PHQ-15</button>
+    <button type="button" role="tab" data-test="isi">Сон · ISI</button>
+    <button type="button" role="tab" data-test="rosenberg">Самоуважение · Розенберг</button>
+  </div>
+</header>
+
+<section id="active-test" aria-live="polite"></section>
+<section class="result" id="result">
+  <div class="score"><b id="total">0</b><span id="scoreHint"></span></div>
+  <p class="lead" id="verdict"></p>
+  <div id="meaning"></div>
+  <div class="actions" style="margin-top:16px">
+    <a class="btn" href="https://vk.ru/psiholog_adamenko" target="_blank" rel="noopener">Забрать бесплатный гайд «Тревога из прошлого»</a>
+    <a class="btn ghost" href="https://max.ru/u/f9LHodD0cOI6M5kbyJzyh4QUk235ixYAvIkAeIXKU3JDbbXWNE-q75FLOVI" target="_blank" rel="noopener">Разобрать на встрече 15–20 минут</a>
+    <button class="btn ghost" type="button" onclick="window.print()">Сохранить результат в PDF</button>
+  </div>
+  <p class="fine" id="fine"></p>
+</section>
+
+<section class="crisis">
+  <h2>Если сейчас тяжело</h2>
+  <p>Если есть угроза жизни или безопасности, звоните <strong>112</strong> или <strong>103</strong>. Это бесплатно и круглосуточно.</p>
+  <ul>
+    <li>Экстренная психологическая помощь МЧС России: <strong>8 (495) 989-50-50</strong> — круглосуточно, бесплатно.</li>
+    <li>Телефон доверия для детей, подростков и их родителей: <strong>8-800-2000-122</strong> — круглосуточно, анонимно, бесплатно.</li>
+    <li>Единый телефон доверия психологической помощи: <strong>8-800-100-49-94</strong> — круглосуточно, бесплатно.</li>
+  </ul>
+  <p style="margin:12px 0 0"><a href="testy-daria-adamenko.html" style="color:var(--accent);font-weight:600">← Все тесты и самопроверки</a></p>
+</section>
+</div>
+
+<script>
+const RANGE_OPTIONS = ["Совсем не беспокоили","Несколько дней","Более половины дней","Почти каждый день"];
+const PHQ_OPTIONS = ["Совсем не беспокоили","Беспокоили немного","Беспокоили сильно"];
+const ISI_SEVERITY = ["Нет","Незначительные","Умеренные","Сильные","Очень сильные"];
+const ROSENBERG_OPTIONS = ["Абсолютно не согласен","Не согласен","Согласен","Полностью согласен"];
+
+const TESTS = {
+  gad7: {
+    title: "GAD-7: уровень тревоги",
+    lead: "7 утверждений о том, как часто за последние две недели вас беспокоили признаки тревоги. Шкала 0–21 балл.",
+    note: "Ответьте, как часто за последние 2 недели вас беспокоили следующие проблемы. Долго не раздумывайте — выбирайте то, что ближе к вашему состоянию.",
+    questions: [
+      "Чувство нервозности, тревоги или взвинченности",
+      "Неспособность прекратить или контролировать беспокойство",
+      "Слишком сильное беспокойство по разным поводам",
+      "Трудности с расслаблением",
+      "Внутреннее беспокойство, из-за которого трудно усидеть на месте",
+      "Лёгкая раздражительность или вспышки раздражения",
+      "Чувство страха, как будто может случиться что-то ужасное"
+    ],
+    options: RANGE_OPTIONS,
+    optsClass: "",
+    mode: "sum",
+    scale: "GAD-7 (7 пунктов, 0–3 балла за ответ)",
+    max: 21,
+    hint: "из 21 — общий балл по шкале GAD-7",
+    fine: "GAD-7 — скрининговый опросник. Тревога может быть симптомом разных состояний, поэтому результат не является диагнозом.",
+    result: function(total){
+      if (total <= 4) return {tag:"Минимальный уровень", range:"0–4 балла", verdict:"Тревожные симптомы выражены минимально.", html:"<div class='card'><span class='tag'>Минимальный уровень</span><h3>0–4 балла</h3><p>Выраженной тревоги по шкале нет. Если отдельные эпизоды беспокойства всё же мешают, обратите внимание на восстановление и сон.</p></div>"};
+      if (total <= 9) return {tag:"Лёгкая тревога", range:"5–9 баллов", verdict:"Лёгкий уровень тревоги.", html:"<div class='card'><span class='tag'>Лёгкая тревога</span><h3>5–9 баллов</h3><p>Тревога уже заметна, но пока не захватывает всё пространство жизни.</p><p><strong>С чего начать:</strong> поддержите сон, движение, дыхание и контакт с близкими. Если тревога не уходит, имеет смысл обсудить её с психологом.</p></div>"};
+      if (total <= 14) return {tag:"Умеренная тревога", range:"10–14 баллов", verdict:"Умеренный уровень тревоги.", html:"<div class='card'><span class='tag'>Умеренная тревога</span><h3>10–14 баллов</h3><p>Тревога достаточно выражена и может мешать работе, сну и отношениям.</p><p><strong>С чего начать:</strong> не откладывайте поддержку. Стоит записаться к психологу или врачу-психотерапевту для более точной оценки.</p></div>"};
+      return {tag:"Выраженная тревога", range:"15–21 балл", verdict:"Выраженный уровень тревоги.", html:"<div class='card'><span class='tag'>Выраженная тревога</span><h3>15–21 балл</h3><p>Тревога выражена сильно. Важно как можно скорее получить профессиональную поддержку.</p><p><strong>С чего начать:</strong> обратитесь к врачу-психотерапевту или психиатру для диагностики. При панических атаках или ощущении потери контроля звоните <strong>112</strong> или <strong>103</strong>.</p></div>"};
+    }
+  },
+  phq15: {
+    title: "PHQ-15: телесные симптомы",
+    lead: "15 неприятных телесных ощущений за последние 4 недели. Шкала 0–30 баллов: чем выше, тем сильнее соматическая нагрузка.",
+    note: "Ответьте, насколько за последние 4 недели вас беспокоили перечисленные проблемы. Если пункт к вам не относится (например, 4-й пункт для мужчин), выберите «Совсем не беспокоили».",
+    questions: [
+      "Боли в желудке",
+      "Боли в спине",
+      "Боли в руках, ногах или суставах (колени, плечи и т. д.)",
+      "Только для женщин: боли при менструации или другие проблемы с циклом",
+      "Головные боли",
+      "Боль в груди",
+      "Головокружение",
+      "Обмороки или предобморочные состояния",
+      "Ощущение, что сердце перебивается или учащается",
+      "Одышка",
+      "Боли или неприятные ощущения во время полового акта",
+      "Запор, вздутие живота или диарея",
+      "Тошнота, изжога или расстройство желудка",
+      "Усталость или недостаток энергии",
+      "Трудности со сном или бессонница"
+    ],
+    options: PHQ_OPTIONS,
+    optsClass: "two",
+    mode: "sum",
+    scale: "PHQ-15 (15 пунктов, 0–2 балла за ответ)",
+    max: 30,
+    hint: "из 30 — общий балл по шкале PHQ-15",
+    fine: "PHQ-15 оценивает телесные симптомы, но не указывает их причину. Обязательно обсудите их с врачом: соматические проявления могут иметь и медицинские причины.",
+    result: function(total){
+      if (total <= 4) return {tag:"Минимальные проявления", range:"0–4 балла", verdict:"Телесные симптомы выражены минимально.", html:"<div class='card'><span class='tag'>Минимальные проявления</span><h3>0–4 балла</h3><p>Существенной соматической нагрузки по шкале нет. Если отдельные ощущения всё же беспокоят, наблюдайте за ними и обсудите с врачом при необходимости.</p></div>"};
+      if (total <= 9) return {tag:"Лёгкие проявления", range:"5–9 баллов", verdict:"Лёгкий уровень телесных симптомов.", html:"<div class='card'><span class='tag'>Лёгкие проявления</span><h3>5–9 баллов</h3><p>Есть отдельные симптомы, которые уже имеют значение, но пока не слишком выражены.</p><p><strong>С чего начать:</strong> обратите внимание на сон и восстановление, а при стойких симптомах покажитесь врачу.</p></div>"};
+      if (total <= 14) return {tag:"Умеренные проявления", range:"10–14 баллов", verdict:"Умеренный уровень телесных симптомов.", html:"<div class='card'><span class='tag'>Умеренные проявления</span><h3>10–14 баллов</h3><p>Телесные симптомы выражены уже заметно и могут быть связаны с напряжением, тревогой или другими причинами.</p><p><strong>С чего начать:</strong> не гадайте о причинах — обсудите симптомы с врачом, чтобы исключить медицинские факторы, а затем можно обратиться и к психологу.</p></div>"};
+      return {tag:"Выраженные проявления", range:"15–30 баллов", verdict:"Высокий уровень телесных симптомов.", html:"<div class='card'><span class='tag'>Выраженные проявления</span><h3>15–30 баллов</h3><p>Телесная нагрузка высокая. Это не значит, что причина обязательно психологическая: такие симптомы требуют полноценного медицинского обследования.</p><p><strong>С чего начать:</strong> обратитесь к врачу-терапевту. Психолог может помочь разобраться в напряжении и реакции на стресс — как часть помощи.</p></div>"};
+    }
+  },
+  isi: {
+    title: "ISI: индекс тяжести бессонницы",
+    lead: "7 вопросов о том, как ваш сон и его последствия ощущаются в последние 2 недели. Шкала 0–28 баллов.",
+    note: "Оцените выраженность перечисленных трудностей за последние 2 недели. Здесь нет правильных ответов — ориентируйтесь на то, как сон ощущается вами.",
+    questions: [
+      "Трудности с засыпанием",
+      "Трудности с поддержанием сна",
+      "Проблемы с ранним пробуждением",
+      "Насколько вы недовольны текущим сном?",
+      "Насколько проблемы со сном заметны окружающим?",
+      "Насколько вы обеспокоены проблемами со сном?",
+      "В какой степени проблемы со сном мешают вам в повседневной жизни (работа, учёба, домашние дела, настроение)?"
+    ],
+    options: ISI_SEVERITY,
+    optsClass: "",
+    mode: "sum",
+    scale: "ISI (7 пунктов, 0–4 балла за ответ)",
+    max: 28,
+    hint: "из 28 — общий балл по индексу тяжести бессонницы",
+    fine: "ISI — скрининг бессонницы, а не диагноз. Если проблемы со сном сохраняются дольше 3 месяцев или сильно мешают днём, обсудите их с врачом или специалистом по КПТ-И.",
+    result: function(total){
+      if (total <= 7) return {tag:"Нет значимой бессонницы", range:"0–7 баллов", verdict:"Клинически значимых нарушений сна не выявлено.", html:"<div class='card'><span class='tag'>Нет значимой бессонницы</span><h3>0–7 баллов</h3><p>Вы оцениваете свой сон как достаточно благополучный. Поддерживайте регулярный режим и условия для отдыха.</p></div>"};
+      if (total <= 14) return {tag:"Субклиническая бессонница", range:"8–14 баллов", verdict:"Есть трудности со сном, которые уже стоит заметить.", html:"<div class='card'><span class='tag'>Субклиническая бессонница</span><h3>8–14 баллов</h3><p>Отдельные трудности со сном уже дают о себе знать, но пока не достигают выраженной степени.</p><p><strong>С чего начать:</strong> постарайтесь выровнять время подъёма, ограничить экраны перед сном и не «досыпать» днём слишком долго. Если не помогает — обратитесь к специалисту.</p></div>"};
+      if (total <= 21) return {tag:"Умеренная бессонница", range:"15–21 балл", verdict:"Умеренная тяжесть бессонницы.", html:"<div class='card'><span class='tag'>Умеренная бессонница</span><h3>15–21 балл</h3><p>Сон уже заметно страдает и, скорее всего, влияет на дневное самочувствие.</p><p><strong>С чего начать:</strong> не ложитесь спать «пораньше» через силу и не оставайтесь в кровати без сна. Лучше обсудить сон с врачом или психологом: при бессоннице хорошо помогает КПТ-И.</p></div>"};
+      return {tag:"Тяжёлая бессонница", range:"22–28 баллов", verdict:"Тяжёлая бессонница.", html:"<div class='card'><span class='tag'>Тяжёлая бессонница</span><h3>22–28 баллов</h3><p>Проблемы со сном выражены сильно и явно мешают днём. Это состояние требует профессиональной помощи.</p><p><strong>С чего начать:</strong> обратитесь к врачу-терапевту, неврологу или специалисту по лечению сна. Не назначайте себе снотворные самостоятельно.</p></div>"};
+    }
+  },
+  rosenberg: {
+    title: "Шкала самоуважения Розенберга",
+    lead: "10 утверждений о том, как вы относитесь к себе. Шкала 0–30 баллов: она помогает увидеть самоуважение и самопринятие.",
+    note: "Согласны ли вы с каждым утверждением? Выбирайте ответ, который отражает ваше привычное отношение к себе, а не то, каким вы хотели бы быть.",
+    questions: [
+      "Я чувствую, что я достойный человек, по крайней мере, не менее чем другие.",
+      "Я всегда склонен чувствовать себя неудачником.",
+      "Мне кажется, что у меня есть ряд хороших качеств.",
+      "Я способен делать различные дела так же хорошо, как большинство других людей.",
+      "Мне кажется, что мне особенно нечем гордиться.",
+      "Я отношусь к себе положительно.",
+      "В целом я удовлетворён собой.",
+      "Мне бы хотелось больше уважать себя.",
+      "Иногда я определённо чувствую свою бесполезность.",
+      "Иногда я думаю, что я вообще ни на что не годен."
+    ],
+    options: ROSENBERG_OPTIONS,
+    optsClass: "",
+    mode: "rosenberg",
+    scale: "Шкала Розенберга (10 пунктов, 4 градации ответа)",
+    max: 30,
+    hint: "из 30 — итоговый балл по шкале самоуважения Розенберга",
+    fine: "Шкала Розенберга — скрининг самоотношения, а не диагноз. Низкие баллы — не приговор, а точка внимания, с которой можно работать.",
+    result: function(total){
+      if (total <= 15) return {tag:"Низкое самоуважение", range:"0–15 баллов", verdict:"Самоуважение сейчас на низком уровне.", html:"<div class='card'><span class='tag'>Низкое самоуважение</span><h3>0–15 баллов</h3><p>Возможно, вы часто критикуете себя, обесцениваете свои успехи и сильнее опираетесь на чужое мнение, чем на собственное.</p><p><strong>С чего начать:</strong> замечайте даже небольшие достижения и возвращайте себе право на ошибку. С этим хорошо работать в терапии — это не навсегда.</p></div>"};
+      if (total <= 25) return {tag:"Средний уровень", range:"16–25 баллов", verdict:"Достаточный, устойчивый уровень самоуважения.", html:"<div class='card'><span class='tag'>Средний уровень</span><h3>16–25 баллов</h3><p>Вы в целом принимаете себя и видите свои сильные стороны, хотя в какие-то моменты самооценка может колебаться.</p><p><strong>С чего начать:</strong> поддерживайте то, что уже работает: опоры на свои ценности, достижения и отношения.</p></div>"};
+      return {tag:"Высокое самоуважение", range:"26–30 баллов", verdict:"Высокий уровень самоуважения.", html:"<div class='card'><span class='tag'>Высокое самоуважение</span><h3>26–30 баллов</h3><p>Вы цените себя и относитесь к себе с уважением.</p><p><strong>Важно:</strong> проверьте, остаётся ли у вас место для обратной связи и признания собственных ограничений — это отличает здоровое самоуважение от самоуверенности.</p></div>"};
+    }
+  }
+};
+
+const ORDER = ["gad7","phq15","isi","rosenberg"];
+let currentId = "gad7";
+let quizEl, showBtn;
+
+function getTest(id){ return TESTS[id] || TESTS.gad7; }
+
+function renderTest(id, updateHash){
+  currentId = id;
+  if (updateHash) {
+    try { history.replaceState(null, "", "#" + id); } catch(e) { location.hash = id; }
+  }
+  document.querySelectorAll(".tabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.test === id ? "true" : "false"));
+  const t = getTest(id);
+  const result = document.getElementById("result");
+  result.classList.remove("on");
+
+  const section = document.getElementById("active-test");
+  section.innerHTML = '<h2>' + t.title + '</h2><p class="lead">' + t.lead + '</p><div class="note">' + t.note + '</div>' +
+    '<div class="progress"><span id="pcount">Отвечено 0 из ' + t.questions.length + '</span><div class="bar"><i id="pfill"></i></div></div>' +
+    '<form id="quiz"></form><button class="btn" id="show" type="button">Показать результат</button>';
+
+  quizEl = document.getElementById("quiz");
+  showBtn = document.getElementById("show");
+  t.questions.forEach((q, i) => {
+    const div = document.createElement("div");
+    div.className = "q";
+    div.innerHTML = '<p><span class="num">' + (i + 1) + '.</span>' + q + '</p><div class="opts' + (t.optsClass ? ' ' + t.optsClass : '') + '">' +
+      t.options.map((opt, j) => '<label class="opt"><input type="radio" name="q' + i + '" value="' + j + '"><span>' + opt + '</span></label>').join('') + '</div>';
+    quizEl.appendChild(div);
+  });
+  quizEl.addEventListener("change", updateProgress);
+  showBtn.addEventListener("click", showResult);
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+function answeredCount(){
+  const t = getTest(currentId);
+  return t.questions.filter((_, i) => document.querySelector('input[name="q' + i + '"]:checked')).length;
+}
+
+function updateProgress(){
+  const t = getTest(currentId);
+  const n = answeredCount();
+  const pc = document.getElementById("pcount");
+  if (pc) pc.textContent = "Отвечено " + n + " из " + t.questions.length;
+  const pf = document.getElementById("pfill");
+  if (pf) pf.style.width = (n / t.questions.length * 100) + "%";
+  document.querySelectorAll(".q").forEach((el, i) => {
+    if (document.querySelector('input[name="q' + i + '"]:checked')) el.classList.remove("miss");
+  });
+}
+
+function showResult(){
+  const t = getTest(currentId);
+  const n = answeredCount();
+  if (n < t.questions.length) {
+    document.querySelectorAll(".q").forEach((el, i) => {
+      if (!document.querySelector('input[name="q' + i + '"]:checked')) el.classList.add("miss");
+    });
+    const firstMiss = document.querySelector(".q.miss");
+    if (firstMiss) firstMiss.scrollIntoView({behavior:"smooth", block:"center"});
+    return;
+  }
+  let total = 0;
+  t.questions.forEach((_, i) => {
+    const val = Number(document.querySelector('input[name="q' + i + '"]:checked').value);
+    if (t.mode === "rosenberg") {
+      const positive = [0, 2, 3, 5, 6].includes(i);
+      total += positive ? val : 3 - val;
+    } else {
+      total += val;
+    }
+  });
+  const r = t.result(total);
+  document.getElementById("total").textContent = total;
+  document.getElementById("scoreHint").textContent = t.hint;
+  document.getElementById("verdict").textContent = r.verdict;
+  document.getElementById("meaning").innerHTML = r.html;
+  document.getElementById("fine").textContent = t.fine;
+  const result = document.getElementById("result");
+  result.classList.add("on");
+  result.scrollIntoView({behavior:"smooth", block:"start"});
+}
+
+document.querySelectorAll(".tabs button").forEach(btn => {
+  btn.addEventListener("click", () => renderTest(btn.dataset.test, true));
+});
+window.addEventListener("hashchange", () => {
+  const id = location.hash.replace("#", "");
+  if (TESTS[id] && id !== currentId) renderTest(id, false);
+});
+
+(function init(){
+  const hashId = location.hash.replace("#", "");
+  const id = TESTS[hashId] ? hashId : "gad7";
+  renderTest(id, false);
+})();
+</script>
+</body>
+</html>
