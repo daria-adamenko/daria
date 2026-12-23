@@ -192,7 +192,7 @@
     <p class="lead">Два шага, которые не требуют ни денег, ни готовности «менять жизнь прямо сейчас».</p>
     <div class="actions">
       <a class="btn" href="#" id="ctaGuide">Забрать бесплатный гайд «Тревога из прошлого»</a>
-      <a class="btn ghost" href="#" id="ctaMeet">Записаться на бесплатную встречу 15–20 минут</a>
+      <a class="btn" href="#" id="ctaMeet">Разобрать на встрече — записаться в ВК</a> <a class="btn ghost" href="https://max.ru/se13660489_bot" target="_blank" rel="noopener">Разобрать на встрече — написать в MAX</a>
       <button class="btn ghost" type="button" onclick="window.print()">Сохранить результат в PDF</button>
     </div>
 
@@ -203,7 +203,7 @@
 <script>
 const LINKS = {
   guide: "https://vk.ru/s/v1/doc/NI-MLCLEagFYYzyyQc6ZZK2aZH97UnNiOX4DC8-Kp-z7LwFT-kI",
-  meet: "https://max.ru/u/f9LHodD0cOI6M5kbyJzyh4QUk235ixYAvIkAeIXKU3JDbbXWNE-q75FLOVI"
+  meet: "https://vk.ru/app5898182_-236965581#page=69f3660cbadc641afb5cd382", max: "https://max.ru/se13660489_bot"
 };
 
 const SPHERES = [
@@ -404,7 +404,7 @@ document.getElementById("show").addEventListener("click", function(){
       '<h3>' + s.short + ' — ' + item.v + ' из 10</h3>' +
       '<p>' + levelText(s) + '</p>' +
       '<p><strong>С чего начать:</strong> ' + s.step + '</p>' +
-      '<a class="go" href="' + LINKS.meet + '" target="_blank" rel="noopener">Разобрать на встрече</a>' +
+      '<p style="margin:14px 0 0"><a class="go" href="' + LINKS.meet + '" target="_blank" rel="noopener">Записаться в ВК</a> · <a class="go" href="' + LINKS.max + '" target="_blank" rel="noopener">Написать в MAX</a></p>' +
       (s.guide ? '<p style="margin:14px 0 0"><a class="go" href="' + s.guide + '" target="_blank" rel="noopener">' + (s.guideLabel || 'Скачать гайд') + '</a></p>' : '') +
       (s.soon ? '<p style="margin:14px 0 0"><span class="tag soon">скоро</span> ' + s.soon + '</p>' : '');
     cards.appendChild(div);
