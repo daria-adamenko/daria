@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Три короткие самопроверки — Дарья Адаменко</title>
+  <meta name="description" content="Три короткие самопроверки: тревожное напряжение, опора и границы. Это не диагноз, а повод присмотреться к себе.">
+  <style>
+    :root {
+      --bg: #f6f3ee;
+      --card: #ffffff;
+      --ink: #2f3a36;
+      --muted: #66736d;
+      --line: #e3ddd4;
+      --accent: #4d6b7a;
+      --accent-soft: #e8eff2;
+      --sage: #7f947e;
+      --sage-soft: #edf2eb;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .top {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 22px 20px 0;
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      font-size: 14px;
+    }
+
+    .brand {
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+
+    .top span { color: var(--muted); }
+
+    main {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 28px 20px 56px;
+    }
+
+    .hero {
+      padding: 18px 0 8px;
+    }
+
+    .eyebrow {
+      margin: 0 0 10px;
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0 0 16px;
+      font-size: clamp(32px, 5vw, 46px);
+      line-height: 1.12;
+      font-weight: 650;
+      letter-spacing: -0.015em;
+    }
+
+    .hero p.lead {
+      margin: 0 0 20px;
+      max-width: 680px;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .notice {
+      padding: 16px 18px;
+      border: 1px solid #dfd3bd;
+      background: #fbf7ee;
+      border-radius: 14px;
+      font-size: 14px;
+      color: #5f5544;
+    }
+
+    .notice strong { color: #4f4433; }
+
+    .test-card {
+      margin-top: 24px;
+      padding: 24px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: 0 8px 26px rgba(47, 58, 54, 0.04);
+    }
+
+    .test-head {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .test-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 auto;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .test-card h2 {
+      margin: 0;
+      font-size: 23px;
+      line-height: 1.25;
+      font-weight: 650;
+    }
+
+    .test-lead {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .question {
+      padding: 15px 0;
+      border-top: 1px solid #efebe4;
+    }
+
+    .q-text {
+      margin: 0 0 10px;
+      font-size: 16px;
+    }
+
+    .q-text span {
+      color: var(--muted);
+      margin-right: 4px;
+    }
+
+    .options {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .option {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+      padding: 8px 6px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #fbfaf8;
+      color: #55615c;
+      font-size: 13px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s, color 0.15s;
+    }
+
+    .option input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .option:hover { border-color: #c7d4da; background: #f7fafb; }
+
+    .option:has(input:checked) {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: #2e4a59;
+      font-weight: 600;
+    }
+
+    .option:has(input:focus-visible) {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .test-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 10px 18px;
+      border: 0;
+      border-radius: 12px;
+      font: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s, transform 0.15s;
+    }
+
+    .btn:active { transform: translateY(1px); }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover { background: #3f5b69; }
+
+    .btn-ghost {
+      background: #f1efea;
+      color: #4d5a54;
+    }
+
+    .btn-ghost:hover { background: #e9e5de; }
+
+    .form-error {
+      margin: 10px 0 0;
+      color: #985344;
+      font-size: 14px;
+    }
+
+    .result {
+      margin-top: 16px;
+      padding: 18px;
+      border-radius: 14px;
+      border: 1px solid #d8e2d6;
+      background: var(--sage-soft);
+    }
+
+    .result[hidden] { display: none; }
+
+    .result-label {
+      margin: 0 0 6px;
+      font-size: 18px;
+      font-weight: 650;
+      color: #354438;
+    }
+
+    .result p {
+      margin: 0 0 10px;
+      font-size: 15px;
+      color: #4f5d51;
+    }
+
+    .result p:last-child { margin-bottom: 0; }
+
+    .result-link {
+      color: #3e5c48;
+      font-weight: 600;
+    }
+
+    .cta {
+      margin-top: 30px;
+      padding: 26px 24px;
+      background: var(--accent);
+      color: #fff;
+      border-radius: 18px;
+    }
+
+    .cta h2 {
+      margin: 0 0 10px;
+      font-size: 24px;
+      line-height: 1.25;
+      font-weight: 650;
+    }
+
+    .cta p {
+      margin: 0 0 18px;
+      max-width: 650px;
+      color: rgba(255, 255, 255, 0.86);
+      font-size: 15px;
+    }
+
+    .cta-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .cta .btn-light {
+      background: #fff;
+      color: var(--accent);
+    }
+
+    .cta .btn-light:hover { background: #f0f5f7; }
+
+    .cta .btn-outline {
+      background: transparent;
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.55);
+    }
+
+    .cta .btn-outline:hover { background: rgba(255, 255, 255, 0.08); }
+
+    footer {
+      margin-top: 28px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @media (max-width: 620px) {
+      .top { padding-top: 18px; }
+      main { padding: 20px 16px 44px; }
+      .test-card { padding: 18px 16px; }
+      .options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .option { min-height: 44px; font-size: 13px; }
+      .cta { padding: 22px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="https://daria-adamenko.github.io/daria/">Дарья Адаменко</a>
+    <span>психолог</span>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">Мини-продукты · самопроверка</p>
+      <h1>Три короткие самопроверки</h1>
+      <p class="lead">Они помогают бережно присмотреться к тому, что происходит сейчас: сколько места занимает напряжение, за что вы можете опереться и как обстоят дела с границами в общении. Отвечайте так, как чувствуете сейчас, а не так, как «правильнее».</p>
+      <div class="notice">
+        <strong>Важно:</strong> это не медицинский и не психологический диагноз. Результаты ориентировочные: они не заменяют консультацию специалиста. Если состояние заметно мешает жить, учиться, работать или спать, пожалуйста, обратитесь к врачу или психотерапевту.
+      </div>
+    </section>
+
+    <div id="tests"></div>
+
+    <section class="cta" aria-label="Приглашение в сообщество">
+      <h2>Хотите продолжить мягко?</h2>
+      <p>В сообществе — три медитации «Тихие практики» и мини-курс «5 дней опоры». Можно просто подписаться и читать в своём темпе. Если хочется задать вопрос, напишите слово «ОПОРА» в сообщения сообщества.</p>
+      <div class="cta-buttons">
+        <a class="btn btn-light" href="https://vk.com/psiholog_adamenko" target="_blank" rel="noopener">Сообщество ВК</a>
+        <a class="btn btn-outline" href="https://max.ru/channel_psy_adamenko" target="_blank" rel="noopener">Канал в MAX</a>
+      </div>
+    </section>
+
+    <footer>
+      Дарья Адаменко, психолог. Материалы носят информационный и поддерживающий характер и не являются медицинскими услугами.
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var answerOptions = [
+        { value: 0, label: 'Почти никогда' },
+        { value: 1, label: 'Иногда' },
+        { value: 2, label: 'Часто' },
+        { value: 3, label: 'Почти всегда' }
+      ];
+
+      var tests = [
+        {
+          id: 'anxiety',
+          title: 'Тревожное напряжение',
+          lead: 'Вспомните последние две недели и отметьте, как часто вам подходит каждое утверждение.',
+          questions: [
+            'Мне трудно расслабиться, даже когда появляется пауза.',
+            'Я замечаю, что часто задерживаю дыхание или дышу поверхностно.',
+            'Мысли о завтрашнем дне мешают мне быть в настоящем.',
+            'Тело часто напряжено: плечи, челюсть, живот.',
+            'Мне сложно переключиться с тревожных мыслей на что-то другое.',
+            'Я часто жду неприятностей, даже когда всё спокойно.',
+            'Мне бывает трудно уснуть из-за мыслей.',
+            'Я быстро устаю от постоянного внутреннего напряжения.'
+          ],
+          bands: [
+            { max: 7, label: 'Невысокое напряжение', text: 'Похоже, тревожный фон пока не забирает у вас много сил. Полезно замечать и поддерживать то, что уже помогает вам выдыхать.' },
+            { max: 15, label: 'Умеренное напряжение', text: 'Напряжение уже заметно. Бережно поддержать себя помогут короткие практики: дыхание 4–6, заземление и паузы в течение дня. Можно начать с медитации «Дыхание и опора».' },
+            { max: 24, label: 'Заметное напряжение', text: 'Похоже, напряжение влияет на вашу повседневность. Не оставайтесь с этим один на один: начните с коротких практик и подумайте о консультации специалиста. Если состояние ухудшается, важнее не откладывать помощь.' }
+          ],
+          link: { url: 'test-trevozhnost-daria-adamenko.html', label: 'Пройти полный тест на тревожность' }
+        },
+        {
+          id: 'support',
+          title: 'Опора и ресурс',
+          lead: 'Здесь нет «правильных» ответов. Отметьте, насколько то или иное утверждение похоже на вашу жизнь сейчас.',
+          questions: [
+            'Я знаю, что помогает мне успокоиться, и могу этим воспользоваться.',
+            'Мне легко назвать людей, к которым можно обратиться за поддержкой.',
+            'У меня есть занятия, которые возвращают мне силы.',
+            'Я умею замечать свои чувства без осуждения.',
+            'Мне хватает коротких пауз, чтобы восстановиться в течение дня.',
+            'Я могу сказать «нет», когда это необходимо.',
+            'Я вижу в своей жизни то, на что могу опираться сейчас.',
+            'Я отношусь к себе бережно, когда что-то не получается.'
+          ],
+          bands: [
+            { max: 8, label: 'Опоры пока не хватает', text: 'Сейчас опоры может быть меньше, чем нужно. Это не ваша вина и не повод себя ругать. Начните с одного маленького источника поддержки: человек, место или действие. В мини-курсе «5 дней опоры» можно собирать её по шагам.' },
+            { max: 16, label: 'Опора есть частично', text: 'Что-то уже поддерживает вас, но часть опор хочется укрепить. Полезно выбрать один источник ресурса и уделить ему немного внимания в ближайшие дни.' },
+            { max: 24, label: 'Опора ощущается', text: 'У вас есть внутренние и внешние опоры, на которые можно опираться в трудные моменты. Это хороший ресурс — полезно помнить о нём, когда день становится плотным.' }
+          ],
+          link: { url: 'test-samootsenka-daria-adamenko.html', label: 'Пройти тест на самооценку' }
+        },
+        {
+          id: 'boundaries',
+          title: 'Границы в общении',
+          lead: 'Посмотрите на последний месяц и отметьте, как часто вам подходит каждое утверждение.',
+          questions: [
+            'Мне трудно отказать, даже когда я устал(а).',
+            'Я соглашаюсь на то, что мне не подходит, чтобы не расстроить другого.',
+            'Мне сложно попросить время подумать перед ответом.',
+            'Я чувствую вину, когда ставлю свои потребности на первое место.',
+            'Мне трудно говорить о том, что мне не нравится, в отношениях.',
+            'Я часто делаю больше, чем хочу, чтобы сохранить мир.',
+            'После разговоров с некоторыми людьми я чувствую опустошение.',
+            'Я боюсь, что отказ ухудшит отношение ко мне.'
+          ],
+          bands: [
+            { max: 7, label: 'Границы даются спокойно', text: 'Похоже, в большинстве ситуаций вам удаётся замечать свои потребности и говорить о них. Это навык, на который можно опираться.' },
+            { max: 15, label: 'В некоторых ситуациях трудно', text: 'В части ситуаций границы даются вам непросто. Начните с маленькой фразы: «Мне нужно время, чтобы подумать». Можно сначала просто представить, как вы её говорите.' },
+            { max: 24, label: 'Границы забирают много сил', text: 'Похоже, отстаивать себя пока трудно, и это забирает энергию. Это частая тема, с которой можно работать бережно. Начните с одной небольшой безопасной ситуации и одной короткой фразы; при желании можно обсудить это на консультации.' }
+          ],
+          link: { url: 'testy-daria-adamenko.html', label: 'Посмотреть все тесты' }
+        }
+      ];
+
+      var container = document.getElementById('tests');
+
+      function renderTest(test, testIndex) {
+        var section = document.createElement('section');
+        section.className = 'test-card';
+        section.id = test.id;
+
+        var head = document.createElement('div');
+        head.className = 'test-head';
+        var num = document.createElement('span');
+        num.className = 'test-num';
+        num.textContent = String(testIndex + 1);
+        var title = document.createElement('h2');
+        title.textContent = test.title;
+        head.appendChild(num);
+        head.appendChild(title);
+        section.appendChild(head);
+
+        var lead = document.createElement('p');
+        lead.className = 'test-lead';
+        lead.textContent = test.lead;
+        section.appendChild(lead);
+
+        var form = document.createElement('form');
+        form.noValidate = true;
+
+        test.questions.forEach(function (question, questionIndex) {
+          var wrap = document.createElement('div');
+          wrap.className = 'question';
+
+          var qText = document.createElement('p');
+          qText.className = 'q-text';
+          var qNum = document.createElement('span');
+          qNum.textContent = (questionIndex + 1) + '.';
+          qText.appendChild(qNum);
+          qText.appendChild(document.createTextNode(' ' + question));
+          wrap.appendChild(qText);
+
+          var options = document.createElement('div');
+          options.className = 'options';
+          answerOptions.forEach(function (option) {
+            var label = document.createElement('label');
+            label.className = 'option';
+            var input = document.createElement('input');
+            input.type = 'radio';
+            input.name = test.id + '-' + questionIndex;
+            input.value = String(option.value);
+            var text = document.createElement('span');
+            text.textContent = option.label;
+            label.appendChild(input);
+            label.appendChild(text);
+            options.appendChild(label);
+          });
+          wrap.appendChild(options);
+          form.appendChild(wrap);
+        });
+
+        var actions = document.createElement('div');
+        actions.className = 'test-actions';
+
+        var submit = document.createElement('button');
+        submit.type = 'submit';
+        submit.className = 'btn btn-primary';
+        submit.textContent = 'Показать результат';
+        actions.appendChild(submit);
+
+        var reset = document.createElement('button');
+        reset.type = 'button';
+        reset.className = 'btn btn-ghost';
+        reset.textContent = 'Очистить';
+        reset.hidden = true;
+        actions.appendChild(reset);
+
+        form.appendChild(actions);
+
+        var error = document.createElement('p');
+        error.className = 'form-error';
+        error.hidden = true;
+        error.setAttribute('role', 'alert');
+        form.appendChild(error);
+
+        var result = document.createElement('div');
+        result.className = 'result';
+        result.hidden = true;
+        result.setAttribute('aria-live', 'polite');
+        form.appendChild(result);
+
+        form.addEventListener('submit', function (event) {
+          event.preventDefault();
+          error.hidden = true;
+
+          var answers = [];
+          var firstMissing = null;
+          for (var i = 0; i < test.questions.length; i++) {
+            var checked = form.querySelector('input[name="' + test.id + '-' + i + '"]:checked');
+            if (!checked) {
+              if (firstMissing === null) firstMissing = i;
+            } else {
+              answers.push(Number(checked.value));
+            }
+          }
+
+          if (firstMissing !== null) {
+            error.textContent = 'Пожалуйста, ответьте на все утверждения — осталось ещё ' + (test.questions.length - answers.length) + '.';
+            error.hidden = false;
+            var missingGroup = form.querySelectorAll('.question')[firstMissing];
+            if (missingGroup) missingGroup.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            return;
+          }
+
+          var sum = answers.reduce(function (total, value) { return total + value; }, 0);
+          var band = test.bands.find(function (item) { return sum <= item.max; }) || test.bands[test.bands.length - 1];
+
+          result.innerHTML = '';
+          var label = document.createElement('p');
+          label.className = 'result-label';
+          label.textContent = band.label + ' · ' + sum + ' из 24';
+          result.appendChild(label);
+
+          var desc = document.createElement('p');
+          desc.textContent = band.text;
+          result.appendChild(desc);
+
+          if (test.link) {
+            var link = document.createElement('a');
+            link.className = 'result-link';
+            link.href = test.link.url;
+            link.textContent = test.link.label;
+            result.appendChild(link);
+          }
+
+          result.hidden = false;
+          reset.hidden = false;
+          result.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+
+        reset.addEventListener('click', function () {
+          form.reset();
+          result.hidden = true;
+          result.innerHTML = '';
+          error.hidden = true;
+          reset.hidden = true;
+          section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+
+        section.appendChild(form);
+        return section;
+      }
+
+      tests.forEach(function (test, index) {
+        container.appendChild(renderTest(test, index));
+      });
+    })();
+  </script>
+</body>
+</html>
