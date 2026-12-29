@@ -692,7 +692,6 @@
       <p class="modal-code" id="modalCode" hidden></p>
       <div class="modal-actions">
         <a class="btn primary" id="modalGet" href="https://vk.ru/im/convo/-236965581?entrypoint=community_page&tab=all" target="_blank" rel="noopener">Получить подарок</a>
-        <a class="btn ghost" id="modalLink" href="#" target="_blank" rel="noopener" hidden>Скачать PDF</a>
         <button class="btn ghost" id="modalCopy" type="button" hidden>Скопировать слово</button>
         <button class="btn ghost" id="modalClose" type="button">Продолжить</button>
       </div>
@@ -775,7 +774,9 @@
           tag: 'Чек-лист',
           title: 'Чек-лист «Как перестать себя критиковать»',
           desc: '10 готовых фраз, которыми можно заменить привычные самообвинения.',
-          action: 'Напишите в сообщения сообщества слово «КРИТИКА» — пришлю чек-лист.',
+          action: 'Нажмите «Скачать чек-лист PDF» — файл откроется сразу, без переписки. Или напишите слово «КРИТИКА» в сообщения сообщества.',
+          link: 'chek-list-kak-perestat-sebya-kritikovat-daria-adamenko.pdf',
+          linkLabel: 'Скачать чек-лист PDF',
           code: 'КРИТИКА'
         },
         {
@@ -834,7 +835,6 @@
       const modalNote = document.getElementById('modalNote');
       const modalCode = document.getElementById('modalCode');
       const modalGet = document.getElementById('modalGet');
-      const modalLink = document.getElementById('modalLink');
       const modalCopy = document.getElementById('modalCopy');
       const modalClose = document.getElementById('modalClose');
       const modalCloseX = document.getElementById('modalCloseX');
@@ -992,6 +992,7 @@
             <h3>${escapeHtml(prize.title)}</h3>
             <p>${escapeHtml(prize.desc)}</p>
             ${prize.code ? `<p class="result-code">Слово: <strong>«${escapeHtml(prize.code)}»</strong></p>` : ''}
+            ${prize.link ? `<a class="btn primary small" href="${escapeHtml(prize.link)}" target="_blank" rel="noopener">${escapeHtml(prize.linkLabel || 'Скачать PDF')}</a>` : ''}
             ${prize.code ? `<button class="btn ghost small" type="button" data-copy="${escapeHtml(prize.code)}">Скопировать слово</button>` : ''}
           </article>`;
         }).join('');
@@ -1037,10 +1038,15 @@
         modalCode.textContent = prize.code ? `Слово для получения: «${prize.code}»` : '';
         modalCopy.hidden = !prize.code;
         modalCopy.textContent = 'Скопировать слово';
-        modalLink.hidden = !prize.link;
-        modalLink.textContent = prize.linkLabel || 'Скачать PDF';
-        if (prize.link) modalLink.href = prize.link;
-        modalGet.href = VK_CHAT_URL;
+        if (prize.link) {
+          modalGet.href = prize.link;
+          modalGet.textContent = prize.linkLabel || 'Скачать PDF';
+        } else {
+          modalGet.href = VK_CHAT_URL;
+          modalGet.textContent = 'Получить подарок';
+        }
+        modalGet.target = '_blank';
+        modalGet.rel = 'noopener';
         modalClose.textContent = remainingCount() > 0 ? 'Продолжить' : 'Закрыть';
         modal.hidden = false;
         requestAnimationFrame(() => {
