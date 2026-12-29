@@ -1,0 +1,991 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Колесо подарков — Дарья Адаменко</title>
+  <meta name="description" content="Новогоднее колесо подарков: три прокрутки, практики для опоры и скидки на консультации.">
+  <style>
+    :root {
+      --bg: #f6f3ee;
+      --card: #ffffff;
+      --ink: #2f3a36;
+      --muted: #66736d;
+      --line: #e3ddd4;
+      --accent: #4d6b7a;
+      --accent-soft: #e8eff2;
+      --sage: #7f947e;
+      --sage-soft: #edf2eb;
+      --sand: #d9c6a7;
+      --sand-soft: #fbf7ee;
+      --rose: #b9848f;
+    }
+
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent); }
+
+    .top {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 22px 20px 0;
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      font-size: 14px;
+    }
+
+    .brand {
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+
+    .top span { color: var(--muted); }
+
+    main {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 28px 20px 56px;
+    }
+
+    .hero {
+      padding: 12px 0 8px;
+    }
+
+    .eyebrow {
+      margin: 0 0 10px;
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0 0 16px;
+      font-size: clamp(36px, 6vw, 54px);
+      line-height: 1.08;
+      font-weight: 650;
+      letter-spacing: -0.015em;
+    }
+
+    .hero p.lead {
+      margin: 0 0 20px;
+      max-width: 760px;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .game-card {
+      margin-top: 22px;
+      padding: 28px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      box-shadow: 0 8px 26px rgba(47, 58, 54, 0.04);
+    }
+
+    .game-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(280px, 0.92fr);
+      gap: 34px;
+      align-items: start;
+    }
+
+    .wheel-area {
+      min-width: 0;
+      text-align: center;
+    }
+
+    .wheel-wrap {
+      position: relative;
+      width: min(100%, 500px);
+      aspect-ratio: 1;
+      margin: 0 auto;
+      padding: 8px;
+    }
+
+    .wheel-wrap::before {
+      content: "";
+      position: absolute;
+      inset: 1%;
+      border-radius: 50%;
+      background: radial-gradient(circle at 50% 50%, rgba(47, 58, 54, 0.055) 0 58%, transparent 59%);
+      pointer-events: none;
+    }
+
+    #wheelSvg {
+      position: relative;
+      z-index: 1;
+      display: block;
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 10px 16px rgba(47, 58, 54, 0.12));
+      will-change: transform;
+    }
+
+    .pointer {
+      position: absolute;
+      z-index: 4;
+      top: 0;
+      left: 50%;
+      width: 44px;
+      height: 64px;
+      transform: translateX(-50%);
+      pointer-events: none;
+      filter: drop-shadow(0 4px 4px rgba(47, 58, 54, 0.16));
+    }
+
+    .pointer::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      clip-path: polygon(50% 100%, 0 0, 100% 0);
+      background: linear-gradient(180deg, #4d6b7a 0%, #2f3a36 100%);
+      border-radius: 8px 8px 2px 2px;
+    }
+
+    .pointer::after {
+      content: "✦";
+      position: absolute;
+      top: 7px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: #f6e7bd;
+      font-size: 17px;
+      line-height: 1;
+    }
+
+    .hub {
+      position: absolute;
+      z-index: 5;
+      top: 50%;
+      left: 50%;
+      width: 23%;
+      aspect-ratio: 1;
+      transform: translate(-50%, -50%);
+      border: 6px solid var(--bg);
+      border-radius: 50%;
+      background: var(--ink);
+      color: #fffaf2;
+      font: inherit;
+      font-size: clamp(13px, 2.2vw, 17px);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      box-shadow: 0 5px 14px rgba(47, 58, 54, 0.25);
+      transition: transform 0.18s ease, background 0.18s ease, opacity 0.18s ease;
+    }
+
+    .hub:hover:not(:disabled) { background: var(--accent); transform: translate(-50%, -50%) scale(1.04); }
+    .hub:active:not(:disabled) { transform: translate(-50%, -50%) scale(0.97); }
+    .hub:disabled { cursor: default; opacity: 0.88; }
+
+    .wheel-hint {
+      margin: 6px auto 12px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 12px 20px;
+      border: 1px solid transparent;
+      border-radius: 12px;
+      background: transparent;
+      color: var(--ink);
+      font: inherit;
+      font-weight: 600;
+      line-height: 1.2;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, opacity 0.18s ease;
+    }
+
+    .btn.primary {
+      min-width: min(100%, 280px);
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn.primary:hover:not(:disabled) { background: #3d5866; }
+    .btn.primary:disabled { opacity: 0.55; cursor: default; }
+
+    .btn.ghost {
+      border-color: var(--line);
+      background: #fff;
+    }
+
+    .btn.ghost:hover { border-color: var(--accent); background: var(--accent-soft); }
+
+    .btn.small {
+      min-height: 36px;
+      padding: 8px 12px;
+      font-size: 13px;
+      border-radius: 9px;
+    }
+
+    .counter {
+      margin: 10px 0 0;
+      color: var(--accent);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .side {
+      display: grid;
+      gap: 18px;
+    }
+
+    .side-block {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: #fcfaf7;
+    }
+
+    .side-block h2 {
+      margin: 0 0 10px;
+      font-size: 18px;
+      line-height: 1.25;
+      font-weight: 650;
+    }
+
+    .side-block p {
+      margin: 0 0 10px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .side-block p:last-child { margin-bottom: 0; }
+
+    .prize-guide {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .prize-guide li {
+      padding-left: 18px;
+      position: relative;
+    }
+
+    .prize-guide li::before {
+      content: "✦";
+      position: absolute;
+      left: 0;
+      color: var(--sage);
+      font-size: 13px;
+    }
+
+    .rules {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .rules li { margin-bottom: 6px; }
+    .rules li:last-child { margin-bottom: 0; }
+
+    .results-card {
+      margin-top: 22px;
+      padding: 24px 28px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+    }
+
+    .results-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .results-head h2 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 650;
+    }
+
+    #resultsNote {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .results-list {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .empty {
+      grid-column: 1 / -1;
+      margin: 0;
+      padding: 18px;
+      border: 1px dashed var(--line);
+      border-radius: 14px;
+      color: var(--muted);
+      text-align: center;
+      font-size: 14px;
+    }
+
+    .result-card {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: #fcfaf7;
+    }
+
+    .result-card .tag {
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .result-card h3 {
+      margin: 0;
+      font-size: 16px;
+      line-height: 1.3;
+      font-weight: 650;
+    }
+
+    .result-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .result-card .result-code {
+      margin-top: 2px;
+      color: var(--ink);
+      font-size: 13px;
+    }
+
+    .result-card .btn { margin-top: auto; align-self: flex-start; }
+
+    footer {
+      max-width: 760px;
+      margin: 28px auto 0;
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center;
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: rgba(35, 43, 40, 0.46);
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .modal.open { opacity: 1; }
+
+    .modal-card {
+      position: relative;
+      width: min(100%, 500px);
+      max-height: min(92vh, 640px);
+      overflow: auto;
+      padding: 28px;
+      border-radius: 22px;
+      background: #fffdf9;
+      border: 1px solid #e5dccf;
+      box-shadow: 0 20px 60px rgba(24, 31, 28, 0.25);
+      transform: translateY(10px) scale(0.985);
+      transition: transform 0.22s ease;
+    }
+
+    .modal.open .modal-card { transform: translateY(0) scale(1); }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 36px;
+      height: 36px;
+      border: 0;
+      border-radius: 50%;
+      background: var(--bg);
+      color: var(--muted);
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .modal-close:hover { color: var(--ink); }
+
+    .modal-kicker {
+      margin: 0 0 8px;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .modal-card h2 {
+      margin: 0 0 12px;
+      font-size: clamp(24px, 4vw, 30px);
+      line-height: 1.16;
+      font-weight: 650;
+    }
+
+    .modal-card p {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .modal-note {
+      padding: 12px 14px;
+      border: 1px solid #e4d8c5;
+      border-radius: 12px;
+      background: var(--sand-soft);
+      color: #5f5544;
+      font-size: 13px;
+    }
+
+    .modal-code {
+      margin: 14px 0 4px;
+      color: var(--ink);
+      font-weight: 650;
+      font-size: 16px;
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .modal-actions .btn { flex: 1 1 160px; }
+
+    @media (max-width: 820px) {
+      .game-layout { grid-template-columns: 1fr; gap: 22px; }
+      .side { grid-template-columns: 1fr; }
+      .wheel-wrap { width: min(100%, 460px); }
+      .results-list { grid-template-columns: 1fr; }
+      .results-card { padding: 20px; }
+      .game-card { padding: 20px; }
+    }
+
+    @media (max-width: 480px) {
+      .top { padding-top: 16px; }
+      main { padding: 20px 14px 42px; }
+      .game-card { padding: 14px; border-radius: 20px; }
+      .wheel-wrap { width: 100%; padding: 4px; }
+      .pointer { width: 34px; height: 50px; }
+      .hub { border-width: 4px; }
+      .side-block { padding: 15px; }
+      .results-card { padding: 16px; border-radius: 18px; }
+      .modal-card { padding: 22px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .modal, .modal-card, .hub, .btn { transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="index.html">Дарья Адаменко</a>
+    <span>· психолог</span>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">Новогоднее колесо</p>
+      <h1>Колесо подарков</h1>
+      <p class="lead">Три прокрутки — три подарка. Внутри — быстрые практики и материалы, которые можно применить сразу, а ещё скидки на консультации, если захочется продолжить работу. Крутите барабан и выбирайте то, что откликается.</p>
+    </section>
+
+    <section class="game-card" aria-label="Колесо подарков">
+      <div class="game-layout">
+        <div class="wheel-area">
+          <div class="wheel-wrap">
+            <div class="pointer" aria-hidden="true"></div>
+            <svg id="wheelSvg" viewBox="0 0 500 500" role="img" aria-label="Барабан с подарками"></svg>
+            <button id="hubBtn" class="hub" type="button" aria-label="Крутить барабан">Крутить</button>
+          </div>
+          <p class="wheel-hint" id="wheelHint">Нажмите на центр барабана или на кнопку ниже</p>
+          <button id="spinBtn" class="btn primary" type="button">Крутить барабан</button>
+          <p class="counter" id="counter" aria-live="polite">Осталось прокруток: 3</p>
+        </div>
+
+        <aside class="side">
+          <div class="side-block">
+            <h2>Что может выпасть</h2>
+            <ul class="prize-guide">
+              <li>Скидка <strong>30%</strong> на пакет из 10 видеоконсультаций</li>
+              <li>Скидка <strong>20%</strong> на одну видеоконсультацию</li>
+              <li>Аудиопрактика «Скорая помощь при тревоге»</li>
+              <li>Гайд «Красные и зелёные флаги в отношениях»</li>
+              <li>Тест «Насколько устойчива ваша самооценка?»</li>
+              <li>Чек-лист «Как перестать себя критиковать»</li>
+              <li>Подборка «7 фильмов о здоровой любви и любви к себе»</li>
+              <li>МАК-карта с разбором</li>
+              <li>Экспресс-разбор ситуации в аудио</li>
+              <li>Полевое исследование в переписке</li>
+            </ul>
+          </div>
+
+          <div class="side-block">
+            <h2>Как получить</h2>
+            <p>Напишите в сообщения сообщества слово из карточки подарка — я пришлю материал или закреплю скидку.</p>
+            <a class="btn ghost" href="https://vk.ru/im/convo/-236965581?entrypoint=community_page&tab=all" target="_blank" rel="noopener">Написать в сообщения</a>
+          </div>
+
+          <div class="side-block">
+            <h2>Правила</h2>
+            <ul class="rules">
+              <li>Три прокрутки на одного участника; подарки не повторяются.</li>
+              <li>Скидки не суммируются между собой. Выберите одну.</li>
+              <li>Скидки действуют до 15 января 2027 года.</li>
+              <li>Экспресс-разбор — 3 места на весь период акции.</li>
+              <li>Полевое исследование — в переписке, по одному запросу; это формат из моего обучения полевой терапии.</li>
+              <li>Практики, материалы и полевые исследования не заменяют психотерапию и медицинскую помощь.</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="results-card" aria-labelledby="resultsTitle">
+      <div class="results-head">
+        <h2 id="resultsTitle">Ваши подарки</h2>
+        <span id="resultsNote">Пока ничего не выпало</span>
+      </div>
+      <div class="results-list" id="resultsList">
+        <p class="empty">Крутите барабан — подарки появятся здесь.</p>
+      </div>
+    </section>
+
+    <footer>
+      <p>Практики из колеса — для самопомощи и саморефлексии. Они не заменяют консультацию специалиста и не являются диагнозом.</p>
+    </footer>
+  </main>
+
+  <div class="modal" id="resultModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-card">
+      <button class="modal-close" id="modalCloseX" type="button" aria-label="Закрыть">×</button>
+      <p class="modal-kicker">Ваш подарок</p>
+      <h2 id="modalTitle"></h2>
+      <p id="modalDesc"></p>
+      <p class="modal-note" id="modalNote" hidden></p>
+      <p class="modal-code" id="modalCode" hidden></p>
+      <div class="modal-actions">
+        <a class="btn primary" id="modalGet" href="https://vk.ru/im/convo/-236965581?entrypoint=community_page&tab=all" target="_blank" rel="noopener">Получить подарок</a>
+        <button class="btn ghost" id="modalCopy" type="button" hidden>Скопировать слово</button>
+        <button class="btn ghost" id="modalClose" type="button">Продолжить</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const STORAGE_KEY = 'daria-gift-wheel-v1';
+      const MAX_SPINS = 3;
+      const VK_CHAT_URL = 'https://vk.ru/im/convo/-236965581?entrypoint=community_page&tab=all';
+
+      const PRIZES = [
+        {
+          id: 'discount30',
+          wheel: ['30%', 'НА ПАКЕТ'],
+          tag: 'Скидка',
+          title: 'Скидка 30% на пакет из 10 видеоконсультаций',
+          desc: 'Пакет из 10 видеоконсультаций по 60 минут: 20 000 ₽ → 14 000 ₽. Экономия 6 000 ₽.',
+          action: 'Напишите в сообщения сообщества слово «КОЛЕСО 30» — закреплю за вами скидку на пакет.',
+          code: 'КОЛЕСО 30',
+          note: 'Скидка не суммируется с другими предложениями.'
+        },
+        {
+          id: 'discount20',
+          wheel: ['20%', 'НА СЕССИЮ'],
+          tag: 'Скидка',
+          title: 'Скидка 20% на одну видеоконсультацию',
+          desc: 'Одна видеоконсультация 60 минут: 2 500 ₽ → 2 000 ₽. Экономия 500 ₽.',
+          action: 'Напишите в сообщения сообщества слово «КОЛЕСО 20» — закреплю за вами скидку.',
+          code: 'КОЛЕСО 20',
+          note: 'Скидка не суммируется с другими предложениями.'
+        },
+        {
+          id: 'audio',
+          wheel: ['АУДИО', 'ОТ ТРЕВОГИ'],
+          tag: 'Быстрая помощь',
+          title: 'Аудиопрактика «Скорая помощь при тревоге»',
+          desc: 'Пятиминутная техника заземления и дыхания моим голосом. Можно включить в любой стрессовой ситуации.',
+          action: 'Напишите в сообщения сообщества слово «ТРЕВОГА» — пришлю аудиопрактику.',
+          code: 'ТРЕВОГА'
+        },
+        {
+          id: 'flags',
+          wheel: ['ФЛАГИ', 'В ОТНОШЕНИЯХ'],
+          tag: 'Гайд',
+          title: 'Гайд «Красные и зелёные флаги в отношениях»',
+          desc: 'Чек-лист, который помогает отличить здоровый диалог от манипуляций и эмоциональных качелей.',
+          action: 'Напишите в сообщения сообщества слово «ФЛАГИ» — пришлю гайд.',
+          code: 'ФЛАГИ'
+        },
+        {
+          id: 'selfesteem',
+          wheel: ['ТЕСТ', 'О САМООЦЕНКЕ'],
+          tag: 'Самопроверка',
+          title: 'Тест «Насколько устойчива ваша самооценка?»',
+          desc: 'Короткий опросник с расшифровкой и тремя первыми шагами к опоре на себя.',
+          action: 'Напишите в сообщения сообщества слово «ОПОРА» — пришлю тест.',
+          code: 'ОПОРА'
+        },
+        {
+          id: 'critic',
+          wheel: ['ЧЕК-ЛИСТ', 'ПРО КРИТИКУ'],
+          tag: 'Чек-лист',
+          title: 'Чек-лист «Как перестать себя критиковать»',
+          desc: '10 готовых фраз, которыми можно заменить привычные самообвинения.',
+          action: 'Напишите в сообщения сообщества слово «КРИТИКА» — пришлю чек-лист.',
+          code: 'КРИТИКА'
+        },
+        {
+          id: 'films',
+          wheel: ['7 ФИЛЬМОВ', 'О ЛЮБВИ'],
+          tag: 'Подборка',
+          title: 'Подборка «7 фильмов о здоровой любви и любви к себе»',
+          desc: 'Список фильмов с моими комментариями: за какими сценариями героев стоит понаблюдать.',
+          action: 'Напишите в сообщения сообщества слово «КИНО» — пришлю подборку.',
+          code: 'КИНО'
+        },
+        {
+          id: 'mak',
+          wheel: ['МАК-КАРТА', 'С РАЗБОРОМ'],
+          tag: 'МАК-карта',
+          title: 'Метафорическая карта с разбором',
+          desc: 'Пришлите один вопрос про отношения или уверенность в себе — подберу карту-подсказку с вопросами для саморефлексии.',
+          action: 'Напишите в сообщения сообщества слово «КАРТА» и ваш вопрос.',
+          code: 'КАРТА',
+          note: 'Один вопрос и одна карта-подсказка.'
+        },
+        {
+          id: 'express',
+          wheel: ['РАЗБОР', 'В АУДИО'],
+          tag: 'Аудио',
+          title: 'Экспресс-разбор ситуации в аудио',
+          desc: 'Голосовой ответ до 3 минут на один конкретный вопрос подписчика.',
+          action: 'Напишите в сообщения сообщества слово «РАЗБОР» и один короткий вопрос.',
+          code: 'РАЗБОР',
+          note: 'Количество ограничено — 3 места на весь период акции.'
+        },
+        {
+          id: 'field',
+          wheel: ['ПОЛЕВОЕ', 'ИССЛЕДОВАНИЕ'],
+          tag: 'Полевая терапия',
+          title: 'Полевое исследование в переписке',
+          desc: 'Один запрос в формате переписки: без онлайн-встречи, отвечаю, когда удобно. Провожу в рамках обучения полевой терапии.',
+          action: 'Напишите в сообщения сообщества слово «ПОЛЕ» и коротко опишите тему.',
+          code: 'ПОЛЕ',
+          note: 'Формат переписки; не заменяет психотерапию и медицинскую помощь. Один запрос.'
+        }
+      ];
+
+      const SECTOR_COLORS = ['#dbe7e2', '#f0e4cf', '#e7dbe7', '#d9e3ec', '#e8e1cf', '#dce7d6', '#f0dcd8', '#d9e0e8', '#eadfce', '#e2e7d9'];
+      const wheelSvg = document.getElementById('wheelSvg');
+      const spinBtn = document.getElementById('spinBtn');
+      const hubBtn = document.getElementById('hubBtn');
+      const counter = document.getElementById('counter');
+      const resultsList = document.getElementById('resultsList');
+      const resultsNote = document.getElementById('resultsNote');
+      const modal = document.getElementById('resultModal');
+      const modalTitle = document.getElementById('modalTitle');
+      const modalDesc = document.getElementById('modalDesc');
+      const modalNote = document.getElementById('modalNote');
+      const modalCode = document.getElementById('modalCode');
+      const modalGet = document.getElementById('modalGet');
+      const modalCopy = document.getElementById('modalCopy');
+      const modalClose = document.getElementById('modalClose');
+      const modalCloseX = document.getElementById('modalCloseX');
+
+      let state = { results: [], rotation: 0 };
+      let spinning = false;
+
+      const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const spinDuration = prefersReducedMotion ? 1100 : 5600;
+
+      function normalize(deg) {
+        return ((deg % 360) + 360) % 360;
+      }
+
+      function polar(radius, angleDeg) {
+        const a = angleDeg * Math.PI / 180;
+        return [250 + radius * Math.cos(a), 250 + radius * Math.sin(a)];
+      }
+
+      function escapeHtml(value) {
+        return String(value).replace(/[&<>"']/g, ch => ({
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;'
+        }[ch]));
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const parsed = JSON.parse(raw);
+          if (!parsed || !Array.isArray(parsed.results)) return;
+          const validIds = new Set(PRIZES.map(p => p.id));
+          const results = parsed.results.filter(id => validIds.has(id)).slice(0, MAX_SPINS);
+          state = { results, rotation: Number(parsed.rotation) || 0 };
+        } catch (e) {
+          state = { results: [], rotation: 0 };
+        }
+      }
+
+      function saveState() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      }
+
+      function buildWheel() {
+        const n = PRIZES.length;
+        const step = 360 / n;
+        const base = -90 - step / 2;
+        const R = 216;
+        let markup = '';
+
+        markup += '<circle cx="250" cy="250" r="236" fill="#fdf9f1" stroke="#2f3a36" stroke-width="3"/>';
+        markup += '<circle cx="250" cy="250" r="224" fill="none" stroke="#d9c6a7" stroke-width="5"/>';
+
+        for (let i = 0; i < n; i++) {
+          const prize = PRIZES[i];
+          const a0 = base + i * step;
+          const a1 = a0 + step;
+          const [x0, y0] = polar(R, a0);
+          const [x1, y1] = polar(R, a1);
+          const fill = SECTOR_COLORS[i % SECTOR_COLORS.length];
+          const d = `M 250 250 L ${x0.toFixed(2)} ${y0.toFixed(2)} A ${R} ${R} 0 0 1 ${x1.toFixed(2)} ${y1.toFixed(2)} Z`;
+          markup += `<path d="${d}" fill="${fill}" stroke="#fffaf2" stroke-width="3"/>`;
+        }
+
+        for (let i = 0; i < n; i++) {
+          const prize = PRIZES[i];
+          const mid = base + i * step + step / 2;
+          const [tx, ty] = polar(156, mid);
+          let rot = mid;
+          if (mid > 90 && mid < 270) rot = mid + 180;
+          const lines = prize.wheel.map((line, index) => {
+            const y = (index - (prize.wheel.length - 1) / 2) * 17 + 5;
+            return `<tspan x="0" y="${y}">${escapeHtml(line)}</tspan>`;
+          }).join('');
+          markup += `<g transform="translate(${tx.toFixed(2)} ${ty.toFixed(2)}) rotate(${rot.toFixed(2)})"><text text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#2f3a36" letter-spacing="0.01em">${lines}</text></g>`;
+        }
+
+        for (let k = 0; k < 24; k++) {
+          const angle = -90 + k * 15;
+          const [px, py] = polar(226, angle);
+          markup += `<circle cx="${px.toFixed(2)}" cy="${py.toFixed(2)}" r="5.5" fill="#e8d6ae" stroke="#2f3a36" stroke-width="1.5"/>`;
+        }
+
+        markup += '<circle cx="250" cy="250" r="72" fill="#f6f3ee" stroke="#2f3a36" stroke-width="3"/>';
+        markup += '<circle cx="250" cy="250" r="62" fill="none" stroke="#d9c6a7" stroke-width="3" stroke-dasharray="4 8"/>';
+        wheelSvg.innerHTML = markup;
+        wheelSvg.setAttribute('aria-label', 'Барабан с подарками: ' + PRIZES.map(p => p.title).join(', '));
+      }
+
+      function updateWheelRotation() {
+        wheelSvg.style.transition = 'none';
+        wheelSvg.style.transform = `rotate(${state.rotation}deg)`;
+      }
+
+      function remainingCount() {
+        return Math.max(0, MAX_SPINS - state.results.length);
+      }
+
+      function updateControls() {
+        const left = remainingCount();
+        counter.textContent = left > 0 ? `Осталось прокруток: ${left}` : 'Все три прокрутки использованы';
+        const disabled = spinning || left === 0;
+        spinBtn.disabled = disabled;
+        hubBtn.disabled = disabled;
+        spinBtn.textContent = spinning ? 'Барабан крутится…' : (left === 0 ? 'Все подарки получены' : 'Крутить барабан');
+        hubBtn.textContent = spinning ? '…' : 'Крутить';
+        resultsNote.textContent = state.results.length === 0
+          ? 'Пока ничего не выпало'
+          : (left === 0
+            ? 'Все три прокрутки использованы — напишите в сообщения, чтобы получить подарки'
+            : `Выпало подарков: ${state.results.length} · осталось прокруток: ${left}`);
+      }
+
+      function renderResults() {
+        if (!state.results.length) {
+          resultsList.innerHTML = '<p class="empty">Крутите барабан — подарки появятся здесь.</p>';
+          return;
+        }
+        resultsList.innerHTML = state.results.map(id => {
+          const prize = PRIZES.find(p => p.id === id);
+          if (!prize) return '';
+          return `<article class="result-card">
+            <span class="tag">${escapeHtml(prize.tag)}</span>
+            <h3>${escapeHtml(prize.title)}</h3>
+            <p>${escapeHtml(prize.desc)}</p>
+            ${prize.code ? `<p class="result-code">Слово: <strong>«${escapeHtml(prize.code)}»</strong></p>` : ''}
+            ${prize.code ? `<button class="btn ghost small" type="button" data-copy="${escapeHtml(prize.code)}">Скопировать слово</button>` : ''}
+          </article>`;
+        }).join('');
+        resultsList.querySelectorAll('[data-copy]').forEach(btn => {
+          btn.addEventListener('click', () => copyText(btn.dataset.copy, btn));
+        });
+      }
+
+      function copyText(text, btn) {
+        const done = () => {
+          const original = btn.textContent;
+          btn.textContent = 'Скопировано';
+          setTimeout(() => { btn.textContent = original; }, 1600);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+        } else {
+          fallbackCopy(text, done);
+        }
+      }
+
+      function fallbackCopy(text, done) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          ta.remove();
+          done();
+        } catch (e) {}
+      }
+
+      function openModal(prize) {
+        modalTitle.textContent = prize.title;
+        modalDesc.textContent = prize.desc + ' ' + prize.action;
+        modalNote.hidden = !prize.note;
+        modalNote.textContent = prize.note || '';
+        modalCode.hidden = !prize.code;
+        modalCode.textContent = prize.code ? `Слово для получения: «${prize.code}»` : '';
+        modalCopy.hidden = !prize.code;
+        modalCopy.textContent = 'Скопировать слово';
+        modalGet.href = VK_CHAT_URL;
+        modalClose.textContent = remainingCount() > 0 ? 'Продолжить' : 'Закрыть';
+        modal.hidden = false;
+        requestAnimationFrame(() => {
+          modal.classList.add('open');
+          modalClose.focus();
+        });
+      }
+
+      function closeModal() {
+        modal.classList.remove('open');
+        setTimeout(() => { modal.hidden = true; }, 210);
+      }
+
+      function pickPrize() {
+        const remaining = PRIZES.filter(p => !state.results.includes(p.id));
+        if (!remaining.length) return null;
+        let index = Math.floor(Math.random() * remaining.length);
+        if (window.crypto && window.crypto.getRandomValues) {
+          const buf = new Uint32Array(1);
+          window.crypto.getRandomValues(buf);
+          index = buf[0] % remaining.length;
+        }
+        return remaining[index];
+      }
+
+      function spin() {
+        if (spinning || remainingCount() === 0) return;
+        const prize = pickPrize();
+        if (!prize) return;
+
+        spinning = true;
+        updateControls();
+        const n = PRIZES.length;
+        const step = 360 / n;
+        const index = PRIZES.indexOf(prize);
+        const sectorCenter = -90 + index * step;
+        const desiredMod = normalize(-90 - sectorCenter);
+        const currentMod = normalize(state.rotation);
+        let extra = normalize(desiredMod - currentMod);
+        if (extra < 1) extra += 360;
+        const targetRotation = state.rotation + 360 * 6 + extra;
+        state.rotation = targetRotation;
+
+        wheelSvg.style.transition = `transform ${spinDuration}ms cubic-bezier(0.12, 0.78, 0.12, 1)`;
+        wheelSvg.style.transform = `rotate(${targetRotation}deg)`;
+
+        window.setTimeout(() => {
+          state.results.push(prize.id);
+          saveState();
+          spinning = false;
+          updateControls();
+          renderResults();
+          openModal(prize);
+        }, spinDuration + 220);
+      }
+
+      modal.addEventListener('click', (event) => {
+        if (event.target === modal) closeModal();
+      });
+
+      modalClose.addEventListener('click', closeModal);
+      modalCloseX.addEventListener('click', closeModal);
+      modalCopy.addEventListener('click', () => {
+        const prize = PRIZES.find(p => p.id === state.results[state.results.length - 1]);
+        if (prize && prize.code) copyText(prize.code, modalCopy);
+      });
+
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && !modal.hidden) closeModal();
+      });
+
+      spinBtn.addEventListener('click', spin);
+      hubBtn.addEventListener('click', spin);
+
+      loadState();
+      buildWheel();
+      updateWheelRotation();
+      updateControls();
+      renderResults();
+    })();
+  </script>
+</body>
+</html>
