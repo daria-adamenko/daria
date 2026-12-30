@@ -487,6 +487,74 @@
       font-size: 16px;
     }
 
+    .modal-request {
+      margin: 14px 0 4px;
+      padding: 14px;
+      border: 1px solid #e4d8c5;
+      border-radius: 14px;
+      background: #fcfaf7;
+    }
+
+    .request-label {
+      margin: 0 0 4px !important;
+      color: var(--accent) !important;
+      font-size: 12px !important;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .request-hint {
+      margin: 0 0 10px !important;
+      color: var(--muted) !important;
+      font-size: 13px !important;
+      line-height: 1.45;
+    }
+
+    .request-template {
+      margin: 0 0 10px;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+      color: var(--ink);
+      font: inherit;
+      font-size: 14px;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .result-request {
+      margin-top: 6px;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+    }
+
+    .result-request summary {
+      cursor: pointer;
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .result-request .request-hint {
+      margin: 8px 0 0 !important;
+      font-size: 12.5px !important;
+    }
+
+    .result-request .request-template {
+      margin: 8px 0 0;
+      padding: 10px 12px;
+      font-size: 12.5px;
+    }
+
+    .result-request .btn {
+      margin-top: 8px;
+    }
+
     .modal-actions {
       display: flex;
       flex-wrap: wrap;
@@ -635,7 +703,7 @@
             <ul class="prize-guide">
               <li>Скидка <strong>30%</strong> на пакет из 10 видеоконсультаций</li>
               <li>Скидка <strong>20%</strong> на одну видеоконсультацию</li>
-              <li>Аудиопрактика «Скорая помощь при тревоге»</li>
+              <li>Медитация «Скорая помощь при тревоге»</li>
               <li>Гайд «Красные и зелёные флаги в отношениях»</li>
               <li>Тест «Насколько устойчива ваша самооценка?»</li>
               <li>Чек-лист «Как перестать себя критиковать»</li>
@@ -648,7 +716,7 @@
 
           <div class="side-block">
             <h2>Как получить</h2>
-            <p>Напишите в сообщения сообщества слово из карточки подарка — я пришлю материал или закреплю скидку.</p>
+            <p>Готовые материалы — медитация, гайд, тест, чек-лист и подборка фильмов — открываются сразу по кнопке после прокрутки. Для скидок и подарков с моим участием напишите слово из карточки в сообщения сообщества.</p>
             <a class="btn ghost" href="https://vk.ru/im/convo/-236965581?entrypoint=community_page&tab=all" target="_blank" rel="noopener">Написать в сообщения</a>
           </div>
 
@@ -690,6 +758,12 @@
       <p id="modalDesc"></p>
       <p class="modal-note" id="modalNote" hidden></p>
       <p class="modal-code" id="modalCode" hidden></p>
+      <div class="modal-request" id="modalRequest" hidden>
+        <p class="request-label">Сообщение для отправки</p>
+        <p class="request-hint" id="modalRequestHint"></p>
+        <pre class="request-template" id="modalRequestText"></pre>
+        <button class="btn ghost small" id="modalRequestCopy" type="button">Скопировать сообщение</button>
+      </div>
       <div class="modal-actions">
         <a class="btn primary" id="modalGet" href="https://vk.ru/im/convo/-236965581?entrypoint=community_page&tab=all" target="_blank" rel="noopener">Получить подарок</a>
         <button class="btn ghost" id="modalCopy" type="button" hidden>Скопировать слово</button>
@@ -702,7 +776,7 @@
     <div class="gate-card">
       <p class="modal-kicker">Доступ к колесу</p>
       <h2 id="gateTitle">Сначала подпишитесь на сообщество</h2>
-      <p>Колесо доступно подписчикам сообщества «Психолог Дарья Адаменко». Подпишитесь, затем отметьте, что вы подписались, — и барабан откроется.</p>
+      <p>Колесо доступно подписчикам сообщества «Психолог Дарья Адаменко». Подпишитесь, затем отметьте, что вы подписались, — барабан откроется. После прокрутки готовые материалы можно сразу открыть по кнопке.</p>
       <a class="btn primary" href="https://vk.ru/psiholog_adamenko" target="_blank" rel="noopener">Подписаться на сообщество</a>
       <label class="gate-check">
         <input type="checkbox" id="subscribedCheck">
@@ -743,11 +817,13 @@
         },
         {
           id: 'audio',
-          wheel: ['АУДИО', 'ОТ ТРЕВОГИ'],
-          tag: 'Быстрая помощь',
-          title: 'Аудиопрактика «Скорая помощь при тревоге»',
-          desc: 'Аудиопрактика с дыханием и заземлением моим голосом. Можно включить в стрессовой ситуации.',
-          action: 'Напишите в сообщения сообщества слово «ТРЕВОГА» — пришлю аудиопрактику.',
+          wheel: ['МЕДИТАЦИЯ', 'ОТ ТРЕВОГИ'],
+          tag: 'Медитация',
+          title: 'Медитация «Скорая помощь при тревоге»',
+          desc: 'Спокойная практика с дыханием и заземлением: голос, музыка и мягкий фон. Можно включить в тревожный момент.',
+          action: 'Нажмите «Смотреть медитацию» — видео откроется сразу, без переписки. Или напишите в сообщения сообщества слово «ТРЕВОГА».',
+          link: 'скорая-помощь-при-тревоге.mp4',
+          linkLabel: 'Смотреть медитацию',
           code: 'ТРЕВОГА'
         },
         {
@@ -756,7 +832,9 @@
           tag: 'Гайд',
           title: 'Гайд «Красные и зелёные флаги в отношениях»',
           desc: 'Чек-лист, который помогает отличить здоровый диалог от манипуляций и эмоциональных качелей.',
-          action: 'Напишите в сообщения сообщества слово «ФЛАГИ» — пришлю гайд.',
+          action: 'Нажмите «Скачать гайд PDF» — файл откроется сразу, без переписки. Или напишите в сообщения сообщества слово «ФЛАГИ».',
+          link: 'гайд-красные-и-зеленые-флаги-daria-adamenko.pdf',
+          linkLabel: 'Скачать гайд PDF',
           code: 'ФЛАГИ'
         },
         {
@@ -765,7 +843,9 @@
           tag: 'Самопроверка',
           title: 'Тест «Насколько устойчива ваша самооценка?»',
           desc: 'Короткий опросник с расшифровкой и тремя первыми шагами к опоре на себя.',
-          action: 'Напишите в сообщения сообщества слово «ОПОРА» — пришлю тест.',
+          action: 'Нажмите «Пройти тест» — страница откроется сразу, без переписки. Или напишите в сообщения сообщества слово «ОПОРА».',
+          link: 'test-samootsenka-daria-adamenko.html',
+          linkLabel: 'Пройти тест',
           code: 'ОПОРА'
         },
         {
@@ -785,7 +865,7 @@
           tag: 'Подборка',
           title: 'Подборка «7 фильмов о зрелых отношениях и любви между взрослыми»',
           desc: '7 фильмов с психологическими аннотациями + бонус: «История о нас» и 5 мультфильмов.',
-          action: 'Можно скачать по кнопке ниже или написать в сообщения сообщества слово «КИНО».',
+          action: 'Нажмите «Скачать подборку PDF» — файл откроется сразу, без переписки. Или напишите в сообщения сообщества слово «КИНО».',
           link: 'podborka-filmov-o-zrelyh-otnosheniyah-daria-adamenko.pdf',
           linkLabel: 'Скачать подборку PDF',
           code: 'КИНО'
@@ -795,10 +875,12 @@
           wheel: ['МАК-КАРТА', 'С РАЗБОРОМ'],
           tag: 'МАК-карта',
           title: 'Метафорическая карта с разбором',
-          desc: 'Пришлите один вопрос про отношения или уверенность в себе — подберу карту-подсказку с вопросами для саморефлексии.',
-          action: 'Напишите в сообщения сообщества слово «КАРТА» и ваш вопрос.',
+          desc: 'Пришлите один вопрос или короткий запрос — вытяну карту-подсказку и пришлю вопросы для саморефлексии.',
+          action: 'Напишите в сообщения сообщества слово «КАРТА» и вопрос, на который хотите вытянуть карту.',
           code: 'КАРТА',
-          note: 'Один вопрос и одна карта-подсказка.'
+          note: 'Один вопрос или запрос и одна карта-подсказка.',
+          requestHint: 'Напишите вопрос, на который хотите вытянуть карту. Например: «Что мне важно увидеть в этой ситуации?» или «На что обратить внимание в отношениях?»',
+          requestTemplate: 'Здравствуйте! Я выиграл(а) метафорическую карту с разбором. Мой вопрос: ...'
         },
         {
           id: 'express',
@@ -808,17 +890,23 @@
           desc: 'Голосовой ответ до 3 минут на один конкретный вопрос подписчика.',
           action: 'Напишите в сообщения сообщества слово «РАЗБОР» и один короткий вопрос.',
           code: 'РАЗБОР',
-          note: 'Количество ограничено — 3 места на весь период акции.'
+          note: 'Количество ограничено — 3 места на весь период акции.',
+          requestHint: 'Коротко опишите ситуацию (2–3 предложения) и задайте один вопрос.',
+          requestTemplate: 'Здравствуйте! Я выиграл(а) экспресс-разбор ситуации. Коротко о ситуации: ... Мой вопрос: ...'
         },
         {
           id: 'field',
           wheel: ['ПОЛЕВОЕ', 'ИССЛЕДОВАНИЕ', 'В ВАШЕМ ТЕМПЕ'],
           tag: 'Полевая терапия',
           title: 'Полевое исследование в вашем темпе',
-          desc: 'Только в переписке, без онлайн-встречи. Отвечаю, когда удобно.',
-          action: 'Напишите в личные сообщения слово «ПОЛЕ» — расскажу подробности и запишу.',
+          desc: 'Только в переписке, без онлайн-встречи. Отвечаю, когда удобно. Напишите, с каким запросом хотите работать и что будет для вас хорошим результатом.',
+          action: 'Напишите в личные сообщения слово «ПОЛЕ», коротко опишите запрос и что будет хорошим результатом.',
           code: 'ПОЛЕ',
-          note: 'Запись и подробности — в личном сообщении. Формат из моего обучения полевой терапии; он не заменяет психотерапию и медицинскую помощь.'
+          note: 'Запись и подробности — в личном сообщении. Формат из моего обучения полевой терапии; он не заменяет психотерапию и медицинскую помощь.',
+          requestHint: 'Достаточно 2–5 предложений: с чем хотите поработать и что для вас будет хорошим результатом.',
+          requestTemplate: `Здравствуйте! Я выиграл(а) полевое исследование в вашем темпе.
+Мой запрос: ...
+Что для меня будет хорошим результатом: ...`
         }
       ];
 
@@ -834,8 +922,13 @@
       const modalDesc = document.getElementById('modalDesc');
       const modalNote = document.getElementById('modalNote');
       const modalCode = document.getElementById('modalCode');
+      const modalRequest = document.getElementById('modalRequest');
+      const modalRequestHint = document.getElementById('modalRequestHint');
+      const modalRequestText = document.getElementById('modalRequestText');
+      const modalRequestCopy = document.getElementById('modalRequestCopy');
       const modalGet = document.getElementById('modalGet');
       const modalCopy = document.getElementById('modalCopy');
+      let activeModalPrize = null;
       const modalClose = document.getElementById('modalClose');
       const modalCloseX = document.getElementById('modalCloseX');
       const subscriptionGate = document.getElementById('subscriptionGate');
@@ -975,7 +1068,7 @@
         resultsNote.textContent = state.results.length === 0
           ? 'Пока ничего не выпало'
           : (left === 0
-            ? 'Все три прокрутки использованы — напишите в сообщения, чтобы получить подарки'
+            ? 'Все три прокрутки использованы — готовые материалы открываются в карточках ниже, для подарков с моим участием напишите в сообщения'
             : `Выпало подарков: ${state.results.length} · осталось прокруток: ${left}`);
       }
 
@@ -991,13 +1084,26 @@
             <span class="tag">${escapeHtml(prize.tag)}</span>
             <h3>${escapeHtml(prize.title)}</h3>
             <p>${escapeHtml(prize.desc)}</p>
-            ${prize.code ? `<p class="result-code">Слово: <strong>«${escapeHtml(prize.code)}»</strong></p>` : ''}
+            ${prize.note ? `<p class="result-note">${escapeHtml(prize.note)}</p>` : ''}
+            ${prize.requestTemplate ? `<details class="result-request">
+              <summary>Сообщение для отправки</summary>
+              ${prize.requestHint ? `<p class="request-hint">${escapeHtml(prize.requestHint)}</p>` : ''}
+              <pre class="request-template">${escapeHtml(prize.requestTemplate)}</pre>
+              <button class="btn ghost small" type="button" data-copy-template="${escapeHtml(prize.id)}">Скопировать сообщение</button>
+            </details>` : ''}
             ${prize.link ? `<a class="btn primary small" href="${escapeHtml(prize.link)}" target="_blank" rel="noopener">${escapeHtml(prize.linkLabel || 'Скачать PDF')}</a>` : ''}
+            ${prize.code ? `<p class="result-code">Слово: <strong>«${escapeHtml(prize.code)}»</strong></p>` : ''}
             ${prize.code ? `<button class="btn ghost small" type="button" data-copy="${escapeHtml(prize.code)}">Скопировать слово</button>` : ''}
           </article>`;
         }).join('');
         resultsList.querySelectorAll('[data-copy]').forEach(btn => {
           btn.addEventListener('click', () => copyText(btn.dataset.copy, btn));
+        });
+        resultsList.querySelectorAll('[data-copy-template]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const prize = PRIZES.find(p => p.id === btn.dataset.copyTemplate);
+            if (prize && prize.requestTemplate) copyText(prize.requestTemplate, btn);
+          });
         });
       }
 
@@ -1030,6 +1136,7 @@
       }
 
       function openModal(prize) {
+        activeModalPrize = prize;
         modalTitle.textContent = prize.title;
         modalDesc.textContent = prize.desc + ' ' + prize.action;
         modalNote.hidden = !prize.note;
@@ -1038,12 +1145,24 @@
         modalCode.textContent = prize.code ? `Слово для получения: «${prize.code}»` : '';
         modalCopy.hidden = !prize.code;
         modalCopy.textContent = 'Скопировать слово';
+        if (prize.requestTemplate) {
+          modalRequest.hidden = false;
+          modalRequestHint.hidden = !prize.requestHint;
+          modalRequestHint.textContent = prize.requestHint || '';
+          modalRequestText.textContent = prize.requestTemplate;
+          modalRequestCopy.hidden = false;
+        } else {
+          modalRequest.hidden = true;
+          modalRequestHint.hidden = true;
+          modalRequestText.textContent = '';
+          modalRequestCopy.hidden = true;
+        }
         if (prize.link) {
           modalGet.href = prize.link;
           modalGet.textContent = prize.linkLabel || 'Скачать PDF';
         } else {
           modalGet.href = VK_CHAT_URL;
-          modalGet.textContent = 'Получить подарок';
+          modalGet.textContent = 'Написать в сообщения';
         }
         modalGet.target = '_blank';
         modalGet.rel = 'noopener';
@@ -1111,8 +1230,10 @@
       modalClose.addEventListener('click', closeModal);
       modalCloseX.addEventListener('click', closeModal);
       modalCopy.addEventListener('click', () => {
-        const prize = PRIZES.find(p => p.id === state.results[state.results.length - 1]);
-        if (prize && prize.code) copyText(prize.code, modalCopy);
+        if (activeModalPrize && activeModalPrize.code) copyText(activeModalPrize.code, modalCopy);
+      });
+      modalRequestCopy.addEventListener('click', () => {
+        if (activeModalPrize && activeModalPrize.requestTemplate) copyText(activeModalPrize.requestTemplate, modalRequestCopy);
       });
 
       document.addEventListener('keydown', (event) => {
