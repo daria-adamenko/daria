@@ -5,6 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Колесо подарков — Дарья Адаменко</title>
   <meta name="description" content="Новогоднее колесо подарков: три прокрутки, практики для опоры и скидки на консультации.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Новогоднее колесо подарков — Дарья Адаменко">
+  <meta property="og:description" content="Три прокрутки — три подарка: медитация, полезные материалы и скидки на консультации. Крутите барабан и выбирайте то, что откликается.">
+  <meta property="og:url" content="https://daria-adamenko.github.io/daria/koleso-podarkov-daria-adamenko.html">
+  <meta property="og:image" content="https://daria-adamenko.github.io/daria/koleso-podarkov-oblozhka-1200x630.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Новогоднее колесо подарков — Дарья Адаменко">
+  <meta name="twitter:description" content="Три прокрутки — три подарка: медитация, полезные материалы и скидки на консультации.">
+  <meta name="twitter:image" content="https://daria-adamenko.github.io/daria/koleso-podarkov-oblozhka-1200x630.png">
   <style>
     :root {
       --bg: #f6f3ee;
@@ -393,6 +404,39 @@
 
     .result-card .btn { margin-top: auto; align-self: flex-start; }
 
+    .share-card {
+      margin-top: 22px;
+      padding: 24px 28px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .share-card h2 {
+      margin: 0 0 8px;
+      font-size: 22px;
+      line-height: 1.25;
+      font-weight: 650;
+    }
+
+    .share-card .share-text {
+      margin: 0;
+      max-width: 620px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .share-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
     footer {
       max-width: 760px;
       margin: 28px auto 0;
@@ -651,6 +695,7 @@
       .wheel-wrap { width: min(100%, 460px); }
       .results-list { grid-template-columns: 1fr; }
       .results-card { padding: 20px; }
+      .share-card { padding: 20px; }
       .game-card { padding: 20px; }
     }
 
@@ -745,6 +790,19 @@
       </div>
     </section>
 
+    <section class="share-card" aria-labelledby="shareTitle">
+      <div>
+        <p class="eyebrow">Поделиться</p>
+        <h2 id="shareTitle">Пусть подарок найдёт того, кому он нужен</h2>
+        <p class="share-text">С наступающим Новым годом! Загляните в колесо подарков: три прокрутки, медитация, полезные материалы и скидки на консультации.</p>
+      </div>
+      <div class="share-actions">
+        <a class="btn primary" id="shareVk" href="https://vk.com/share.php?url=https%3A%2F%2Fdaria-adamenko.github.io%2Fdaria%2Fkoleso-podarkov-daria-adamenko.html" target="_blank" rel="noopener">Поделиться ВКонтакте</a>
+        <button class="btn ghost" id="shareMax" type="button" title="Скопирует поздравление со ссылкой для MAX">Поделиться в MAX</button>
+        <button class="btn ghost" id="shareCopy" type="button">Скопировать ссылку</button>
+      </div>
+    </section>
+
     <footer>
       <p>Практики из колеса — для самопомощи и саморефлексии. Они не заменяют консультацию специалиста и не являются диагнозом.</p>
     </footer>
@@ -793,6 +851,9 @@
       const SUBSCRIBED_KEY = 'daria-gift-wheel-subscribed-v1';
       const MAX_SPINS = 3;
       const VK_CHAT_URL = 'https://vk.ru/im/convo/-236965581?entrypoint=community_page&tab=all';
+      const SHARE_URL = 'https://daria-adamenko.github.io/daria/koleso-podarkov-daria-adamenko.html';
+      const SHARE_TITLE = 'Новогоднее колесо подарков — Дарья Адаменко';
+      const SHARE_TEXT = 'С наступающим Новым годом! Загляните в новогоднее колесо подарков: три прокрутки, медитация, полезные материалы и скидки на консультации.';
 
       const PRIZES = [
         {
@@ -904,9 +965,7 @@
           code: 'ПОЛЕ',
           note: 'Запись и подробности — в личном сообщении. Формат из моего обучения полевой терапии; он не заменяет психотерапию и медицинскую помощь.',
           requestHint: 'Достаточно 2–5 предложений: с чем хотите поработать и что для вас будет хорошим результатом.',
-          requestTemplate: `Здравствуйте! Я выиграл(а) полевое исследование в вашем темпе.
-Мой запрос: ...
-Что для меня будет хорошим результатом: ...`
+          requestTemplate: 'Здравствуйте! Я выиграл(а) полевое исследование в своем темпе. Мой запрос: ... Для меня будет хорошим результатом...'
         }
       ];
 
@@ -917,6 +976,9 @@
       const counter = document.getElementById('counter');
       const resultsList = document.getElementById('resultsList');
       const resultsNote = document.getElementById('resultsNote');
+      const shareVk = document.getElementById('shareVk');
+      const shareMax = document.getElementById('shareMax');
+      const shareCopy = document.getElementById('shareCopy');
       const modal = document.getElementById('resultModal');
       const modalTitle = document.getElementById('modalTitle');
       const modalDesc = document.getElementById('modalDesc');
@@ -1107,10 +1169,10 @@
         });
       }
 
-      function copyText(text, btn) {
+      function copyText(text, btn, label = 'Скопировано') {
         const done = () => {
           const original = btn.textContent;
-          btn.textContent = 'Скопировано';
+          btn.textContent = label;
           setTimeout(() => { btn.textContent = original; }, 1600);
         };
         if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -1252,6 +1314,21 @@
         updateControls();
         setTimeout(() => spinBtn.focus(), 240);
       });
+
+      shareVk.href = 'https://vk.com/share.php?url=' + encodeURIComponent(SHARE_URL) + '&title=' + encodeURIComponent(SHARE_TITLE);
+      shareMax.title = 'Скопирует поздравление со ссылкой для MAX';
+      shareMax.addEventListener('click', async () => {
+        if (navigator.share) {
+          try {
+            await navigator.share({ title: SHARE_TITLE, text: SHARE_TEXT, url: SHARE_URL });
+            return;
+          } catch (e) {
+            if (e && e.name === 'AbortError') return;
+          }
+        }
+        copyText(SHARE_TEXT + ' ' + SHARE_URL, shareMax, 'Текст скопирован');
+      });
+      shareCopy.addEventListener('click', () => copyText(SHARE_URL, shareCopy, 'Ссылка скопирована'));
 
       loadState();
       buildWheel();
